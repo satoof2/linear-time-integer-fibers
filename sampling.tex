@@ -1,0 +1,135 @@
+\chapter{A uniform acceptance bound}
+
+The box representation separates geometry from sampling. We give the sampling argument in a slightly more general form so it can be used again after taking projections and Boolean combinations in Chapter~\ref{extend}.
+
+\section{Combining disjoint pieces}
+
+Let $F$ be a finite nonempty set. Suppose it is represented by $s$ boxes, with at most $d_0$ coordinates per box. Each box has a validity test and an output map injective on valid tuples. Assume that the valid images are disjoint and exhaust $F$. For the moment write $W_i$ for the number of tuples in box $i$ and $f_i$ for the number passing its test. Assume
+\[
+ W_i\le C_0 |F| \quad\text{for every }i .
+\]
+The stronger bound $W_i\le f_i/\eta_E$ from Proposition~\ref{box} implies this with $C_0=1/\eta_E$. The weaker form allows a subsequent subdivision whose individual pieces may be empty.
+
+An interval of integer length $w$ has a field of $k=\lceil\log_2 w\rceil$ bits. For $w=1$ this is the empty field. In all cases
+\[
+ w\le 2^k<2w.
+\]
+The binary expansion of a box replaces its sides by the padded sizes $2^k$. Assign invalid status to all new points outside the original box.
+
+\begin{lemma}[Padding]\label{pad}
+The common-length encoding of Procedure 3 has length $q$ satisfying
+\[
+ |F|\le 2^q\le 2^{d_0+1}s C_0|F|.
+\]
+Exactly $|F|$ words are valid and each point has one valid word.
+\end{lemma}
+
+\begin{proof}
+For each box put $e_i=\sum_j k_{ij}$ and $e=\max_i e_i$. The first $h_0=\lceil\log_2 s\rceil$ bits of a word of length $q=h_0+e$ are the index of one box. An out-of-range header is invalid. For each valid header the first $e-e_i$ payload bits are prescribed zeroes. The remaining $e_i$ bits range freely over the binary expansion of that box. This gives exactly one word per expanded tuple within the box. The validity condition returns to the original box and discards the infeasible tuples.
+
+For every output in $F$, disjointness gives exactly one box containing a valid preimage, and injectivity gives exactly one such preimage within it. The coding above therefore gives exactly one valid word for the output. In particular $2^q\ge |F|$.
+
+For the upper bound, use $2^{e_i}\le 2^{d_0} W_i$ for each box and $2^{h_0}\le2s$. Then
+\[
+ 2^q=2^{h_0}\max_i 2^{e_i}
+ \le 2s\,2^{d_0}\max_i W_i
+ \le 2^{d_0+1}s C_0|F|.
+\]
+The argument covers $e=0$, $s=1$, and all mixtures of positive- and zero-dimensional boxes.
+\end{proof}
+
+\section{Acceptance and stopping}
+
+\begin{proposition}\label{success}
+One trial succeeds with probability
+\[
+ p=|F|\,2^{-q}\ge (2^{d_0+1}s C_0)^{-1}.
+\]
+With fresh independent bits on each restart the output law is uniform. The number $J$ of trials has mean $1/p$ and $\Pr(J>j)=(1-p)^j$ for integers $j\ge0$.
+\end{proposition}
+
+\begin{proof}
+A length-$q$ word has probability $2^{-q}$. By Lemma~\ref{pad}, exactly $|F|$ words succeed, and for each $x\in F$ a single word yields $x$. Thus a failure has probability $1-p$ regardless of preceding failures. Independence gives the displayed tail probability. It tends to zero, and summation of the tail yields $\E J=1/p$.
+
+For any particular $x$, partition according to the number of failures before success. The probability of output $x$ is
+\[
+ \sum_{j=0}^\infty (1-p)^j2^{-q}
+ =2^{-q}/p=1/|F|.
+\]
+The same formula covers immediate success, with only the first term nonzero when $p=1$.
+\end{proof}
+
+This calculation clarifies why a small box can use so many padding bits. The probability of reaching its fields may be small but the denominator of a valid word is identical across boxes. An output in a small piece deserves the same probability as any other particular output. The total probability assigned to that piece must scale with its number of valid tuples.
+
+\section{An alternative layout for many leaves}
+
+The header bound can be pessimistic when there are many small leaves and a single large one. An alternative is to place disjoint intervals of lengths $2^{e_i}$ consecutively in a larger interval. Let $W=\sum_i2^{e_i}$ and $q'=\lceil\log_2 W\rceil$. Read $q'$ bits. Discard ranks at least $W$. Locate the unique interval containing the rank and subtract its left endpoint. The difference is an $e_i$-bit candidate in the selected box, including leading zeroes when necessary.
+
+\begin{proposition}\label{compact}
+Suppose that $W_i\le f_i/\eta$ for each original box, with $\eta>0$. The alternative layout has success probability at least $\eta/2^{d_0+1}$.
+\end{proposition}
+\begin{proof}
+A rank corresponding to a valid tuple has a unique box and offset. Conversely every output has a unique such rank. The total expanded length satisfies
+\[
+ W\le 2^{d_0}\sum_i W_i
+ \le 2^{d_0}\eta^{-1}\sum_i f_i
+ =2^{d_0}\eta^{-1}|F|.
+\]
+Since $2^{q'}<2W$, the assertion follows by dividing $|F|$ by $2^{q'}$.
+\end{proof}
+
+The sum $W$ consists of a bounded number of powers of two, so the rank layout can be built by shifts and additions in linear time. It removes the explicit factor $s$ in the success bound. It does not remove the work needed to find the leaves. Appendix A uses the header version because its fields can be tested without first reading the entire rank.
+
+\section{Reliability of finite truncations}
+
+For the prepared query let $p_0$ be any valid positive lower bound on $p$. For $0<\varepsilon<1$, a run of
+\[
+ J_0=\left\lceil p_0^{-1}\log(1/\varepsilon)\right\rceil
+\]
+trials has failure probability at most $\exp(-p_0J_0)\le\varepsilon$. Here the logarithm is natural. Conditional on success within the cap, the output remains exactly uniform because the probability of each output on trial $j$ is the same. Reporting failure at the cap preserves that interpretation. Replacing failure with an arbitrary feasible point instead produces a distribution at total variation distance at most $\varepsilon$ from uniform, provided that point is available. The exact sampler analyzed in this paper uses no cap.
+
+\chapter{Exactness and bit complexity}
+
+\section{Representing a prepared query}
+
+For each retained box store the offsets in the affine recovery map, its index in the fixed coefficient list, the interval endpoints and field lengths, and the values fixed on the path from the root. The number of such records is bounded in terms of $E$. Every endpoint is the floor of a fixed rational linear combination of the node data. By Lemma~\ref{fixedops} each uses $O_E(L)$ bits. Offsets satisfy the same estimate.
+
+To compute $k=\lceil\log_2 w\rceil$, count the bits of $w-1$, assigning length zero to zero. A scan with an incrementing binary counter takes linear total time: over $n$ increments the successive counter positions change at most $n,\lfloor n/2\rfloor,\lfloor n/4\rfloor,\ldots$ times, up to a constant for initialization. The total is bounded by $2n+O(1)$. Alternatively one can keep lengths in unary because their sum is $O_E(L)$. This also permits linear scans for padding and field extraction.
+
+\section{A single trial}
+
+\begin{lemma}\label{trialcost}
+Given the prepared query of Proposition~\ref{box}, a trial of Procedure 3, including writing a successful output, costs at most $O_E(L)$ bit operations and uses $O_E(L)$ workspace.
+\end{lemma}
+\begin{proof}
+There are boundedly many fields and each has length $O_E(L)$. The header has bounded length. Reading, storing and splitting the payload needs only a fixed number of scans of the fields. A zero padding check is one scan. Comparing a decoded value with its upper bound takes at most a linear scan of the two representations.
+
+For a surviving proposal $y$ the integer numerators $g'+G'y$ have $O_E(L)$ bits, even before checking their signs. Lemma~\ref{fixedops} bounds the cost of forming each numerator, testing divisibility by $D$, and dividing when exact. The original coordinates are among these results or are recorded as fixed values. There are only $m$ of them. Copying them in binary takes linear time. On failure all temporary strings can be overwritten on the next attempt, so additional trials do not increase the required workspace.
+\end{proof}
+
+\section{The bounded case}
+
+\begin{theorem}[Bounded standard form]\label{bounded}
+For fixed $E$, on right-hand sides for which $P(h)$ is bounded, emptiness of $F(h)$ is decidable in deterministic $O_E(L)$ bit time. If it is nonempty, an exact uniform output requires expected $O_E(L)$ bit time and $O_E(L)$ space.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{box} supplies the prepared list in the stated deterministic time. If the list is empty the decision is final. Otherwise $F(h)$ is finite and nonempty. Lemma~\ref{pad} applies with $C_0=\eta_E^{-1}$ and $s\le s_E$. Hence Proposition~\ref{success} gives
+\[
+ \E J\le 2^{d_0+1}s_E/\eta_E .
+\]
+Multiplying the deterministic per-trial upper bound in Lemma~\ref{trialcost} by this expectation, and adding the preparation cost, proves the time assertion. Proposition~\ref{success} proves almost sure termination and the output probabilities. The storage for the list and one trial is linear.
+\end{proof}
+
+The proof establishes uniformity over all admissible right-hand sides for one matrix. For example $b$ may converge after normalization to a face, oscillate between different faces, or stay bounded in all but one component. Neither a limiting shape nor a choice of an asymptotic subsequence enters the bound.
+
+\section{Independent outputs}
+
+Use the same deterministic list and a fresh bit stream for each requested output. For a fixed input the output from each stream is a measurable function of that stream alone. The product law for independent streams therefore gives independent outputs. A single stream can be used in practice. After a finite stopping time of independent fair bits the remaining bits have their original product law, as is seen by conditioning on each possible consumed prefix. Almost sure termination makes the union of these conditioning events have probability one.
+
+For $k$ outputs the deterministic cost occurs once and the expected trial cost is paid $k$ times. The same reasoning applies to the variant in Appendix A. Adding the corresponding expectation for the number of fair bits proves Corollary~\ref{many} once Theorem~\ref{fair} and the extensions below are established.
+
+\section{Where the linear bound could fail}
+
+A literal implementation of proportional sampling using the volumes of the original boxes would form products of integers with $O(L)$ bits. Lemma~\ref{fixedops} does not charge such products as linear work. Rounding the side lengths to powers of two avoids this operation entirely. Likewise one should compare vertex values by clearing a fixed common denominator, rather than by invoking a general rational simplifier whose cost is not accounted for in the model.
+
+There is also a difference between an expected constant number of trials and a constant number of random bits. Each full trial can use $\Theta(L)$ bits. For example a half-full code might use nearly twice the information content if every trial is read in full. The two-sided test in Appendix A addresses this difference.

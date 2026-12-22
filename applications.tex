@@ -1,0 +1,200 @@
+\chapter{Applications}
+
+Throughout this chapter the list of categories, the support, or the underlying graph is fixed. Consequently, for feasible data with a recorded total $N$ and no larger auxiliary parameters, the expected bit cost per independent vector is $O(\log(N+2))$. The experiments in Chapter 6 address how much the hidden constants can vary.
+
+\section{Two-way contingency tables}
+
+Let $a_i,b_j$ be the prescribed row and column sums of an $r$ by $c$ table. Assume they are nonnegative and have the same total. For a complete table, every cell has maximum $M_{ij}=\min(a_i,b_j)$. Associate a vertex to each row and each column and an edge to each cell. Use $M_{ij}$ as its weight.
+
+\begin{corollary}[Tree sampler]\label{tree}
+Choose a maximum-weight spanning tree. Draw each entry outside the tree independently and uniformly from $\{0,\ldots,M_{ij}\}$. Recover the tree entries by successively eliminating leaves. Restart on a negative entry. Put $m=rc$ and $d=(r-1)(c-1)$. If $d>0$, each trial succeeds with probability at least $(6md)^{-d}$, uniformly in the margins. The output is exactly uniform.
+\end{corollary}
+
+The estimate is deliberately conservative. Its role is to cover tables with zero margins and arbitrary imbalances. The proof is given in Chapter~\ref{tu}. The input model differs from the sparse growing-size regime of \cite{AGW} and the unrestricted size regime of \cite{OpenAI}.
+
+For a three-by-three example take row sums $(8,1,1)$ and column sums $(6,2,2)$. A possible tree consists of the first row and the first column. The four off-tree entries are bits. Of their sixteen patterns, nine have both lower row sums at most one. These nine all complete to nonnegative tables. The exact acceptance probability is $9/16$. Choosing the upper left two-by-two block as free instead gives $7\cdot3\cdot2\cdot2=84$ candidates for the same nine tables.
+
+\fig{\begin{tikzpicture}[x=1.08cm,y=.92cm]
+\foreach \i in {0,1,2}{
+\foreach \j in {0,1,2}{
+\draw[gray!60,dashed](0,-\i)--(5,-\j);}}
+\foreach \i in {0,1,2}{\draw[sea,very thick](0,-\i)--(5,0);
+\draw[sea,very thick](0,0)--(5,-\i);}
+\foreach \i/\a/\b in {0/8/6,1/1/2,2/1/2}{
+\fill[navy](0,-\i)circle(2.8pt)node[left=4pt]{$\a$};
+\fill[navy](5,-\i)circle(2.8pt)node[right=4pt]{$\b$};}
+\end{tikzpicture}}{The solid edges form the recovery tree. The four dashed edges carry independent trial values. Vertex labels are the margins.}
+
+\section{Multiway tables and structural zeroes}
+
+The no-three-way interaction model fixes the three sets of two-way margins of a three-way table \cite{update}. For fixed dimensions $I,J,K$ the operator taking the margins is fixed. Feasibility of the marginal summaries is a genuine part of the problem. Theorem~\ref{main} either detects an empty fiber or produces a table uniformly from its integer completions.
+
+When $I=2$, put $U_{jk}=x_{1jk}+x_{2jk}$. The first layer has its own row and column sums and upper bounds $U_{jk}$. The second layer is then forced. This identifies the fiber with a capacitated transportation problem, provided the second-layer sums agree with the differences. Chapter~\ref{tu} applies to this reduction. For more layers Theorem~\ref{main} does not require any such identification.
+
+A fixed list of forbidden cells can be deleted. Alternatively impose $x_{ijk}\le u_{ijk}$ and give forbidden cells a bound of zero. The matrix of upper bounds is fixed even when the set of zero bounds changes. This covers an input-dependent pattern of missing cells on a fixed array.
+
+\section{Ranking data}
+
+Diaconis and Sturmfels \cite{DS} study rankings summarized by the number of times each item occupies each position. Fix $p$ items. A histogram now has one coordinate $x_\sigma$ for each permutation $\sigma$ of the items. With $\sigma(j)$ denoting the item in position $j$, the summary is
+\[
+ t_{ij}=\sum_{\sigma:\,\sigma(j)=i}x_\sigma.
+\]
+For $p=4$ the integer vector has 24 entries, even though the observed summary has just 16 entries. Two data sets can have the same first-order summary and very different pairwise order preferences.
+
+Theorem~\ref{main} gives uniform histograms at a given summary. A statistic such as the number of ballots placing item 1 ahead of item 2 may then be evaluated on each output. If the ballots are labelled, the histogram of a uniform ordered sample instead has multiplicities $N!/\prod_\sigma x_\sigma!$. Holding $p$ fixed is important even for writing the dense vector of $p!$ counts.
+
+\section{Replicated designs}
+
+In the counting-function approach to fractional factorial designs, a cell records the number of times a treatment combination occurs. Fontana and Pistone \cite{Fontana} describe generation with orthogonality restrictions using this representation. For fixed factors and levels, requiring each combination on a specified group of factors to appear equally often gives fixed linear equations on the counts.
+
+For three two-level factors with strength two and $4q$ runs, index the eight cells by $v\in\{0,1\}^3$. Every sum over a pair of cells differing in one coordinate must equal $q$. A complete parametrization is
+\[
+ x_v=\begin{cases}
+ k & \sum_i v_i\text{ even},\\
+ q-k & \sum_i v_i\text{ odd},
+ \end{cases}
+ \qquad 0\le k\le q .
+\]
+Thus there are $q+1$ possible count vectors. Uniform generation reduces to one interval draw. The general result applies with additional fixed contrast equations even if one parameter no longer suffices. A uniform count vector gives a law on designs with labelled factors and levels. It does not identify designs equivalent under relabelling, nor does it weight them by their numbers of run orders.
+
+\section{Histograms with prescribed moments}
+
+For a fixed support $I\subset\Z$ consider
+\[
+ \sum_{i\in I}x_i=N,\quad \sum_{i\in I}ix_i=S,\quad
+ \sum_{i\in I}i^2x_i=T.
+\]
+The general fixed-dimension approach of \cite{Pak} applies to this polytope. Here the support is fixed across queries. Every three-column determinant for indices $a<b<c$ equals $(b-a)(c-a)(c-b)$. The coefficients of the reconstruction may therefore be nonintegral even on small supports.
+
+Return to $I=\{0,1,2,3,4\}$. Use $u=x_1,v=x_3$ to illustrate the arithmetic, and put
+\[
+ n=N-u-v,\qquad s=S-u-3v,\qquad t=T-u-9v .
+\]
+The other entries are
+\[
+ x_4=(t-2s)/8,\quad x_2=(4s-t)/4,\quad
+ x_0=n-x_2-x_4.
+\]
+These formulas give a two-dimensional proposal with two divisibility checks. In a fixed-coordinate implementation we may use this proposal whenever its acceptance is satisfactory. The uniform theorem uses adaptive selection in general.
+
+For $(N,S,T)=(10,1,3)$, the signed equations admit integer solutions and the real nonnegative equations are feasible. Nevertheless the integer fiber is empty. This example, analyzed in Appendix B, shows why testing a congruence without regard to the width of a section is insufficient.
+
+\section{Network flows}
+
+Fix a directed graph with incidence matrix $B$. An integer flow has net balances $Bx=b$ and capacities $\ell\le x\le u$. Feasibility and integrality of the associated polytope are classical consequences of the network matrix structure \cite{Schrijver}. Here we seek a uniform flow, including the choice of circulation around cycles.
+
+Shift by $\ell$ and introduce one complementary slack on each arc. Write $z=x-\ell$ and $s=u-x$. The equalities are
+\[
+ Bz=b-B\ell,\qquad z+s=u-\ell,\qquad z,s\ge0.
+\]
+The new matrix is totally unimodular. Each flow has just one slack vector. The proposal of Chapter~\ref{tu} therefore has an acceptance bound depending only on the graph, even with capacities that differ by many orders of magnitude.
+
+\section{Restricted partitions}
+
+For fixed positive sizes $a_1,\ldots,a_m$, a choice of multiplicities has total $b$ when
+\[
+ \sum_i a_i x_i=b.
+\]
+With distinct sizes this is a partition into prescribed parts. The related generating function $\prod_i(1-z^{a_i})^{-1}$ records the number of choices at each total, an instance of the vector partition framework \cite{Woods}. Our output is the multiplicity vector. Expanding it into a list of summands could itself take order $b$ time.
+
+For sizes $(2,3,5)$ draw $x_1,x_2$ in their bounding intervals, compute $b-2x_1-3x_2$, and test sign and divisibility by five. Small unattainable totals must be excluded before the first trial. Appendix B gives a cutoff for this small-total test for any fixed list of sizes.
+
+\chapter{Numerical experiments}
+
+\section{What was measured}
+
+We report reproducible finite examples to separate three quantities. The proposal count is the number of candidate strings or coordinate tuples, depending on the procedure. The acceptance probability is the number of feasible vectors divided by that count when each vector has one valid proposal. The time per output includes the cost of rejected proposals. An implementation with a higher acceptance probability may nevertheless be slower when it has expensive preparation or checking.
+
+The accompanying programs use integer arithmetic for feasibility and pseudorandom bits for the trials. Enumeration or dynamic programming supplies reference counts at the sizes shown. These counts are used for evaluation. The codes implement individual constructions and test cases, not a general implementation of the complete recursive procedure. In particular the time comparisons do not test the bit model of the fair-bit refinement.
+
+\section{Coordinate selection in two-way tables}
+
+Compare the upper left block of $(r-1)(c-1)$ cells with the non-tree edges from Corollary~\ref{tree}. The first three four-by-four cases below have the same margins on both axes. The last has row sums $(0,9,9,9)$ and column sums $(9,9,9,0)$. We keep the zero margins to expose the effect of the choice of coordinates.
+
+\tab{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Acceptance (\%)}&\multicolumn{2}{c}{Time ($\mu$s)}\\
+Case &Fixed&Tree&Fixed&Tree\\\midrule
+$(9,9,9,9)$&0.231&0.231&844&852\\
+$(33,1,1,1)$&0.391&6.641&628&38\\
+$(1,1,1,33)$&6.641&6.641&37&36\\
+Zero margins&0.154&15.400&1339&19\\
+\bottomrule\end{tabular}}{Acceptance from exact counts and estimated generation time per table. The estimate divides the measured time per attempt by the exact success probability. Preparation is excluded.}
+
+The two middle rows differ by a relabelling. The number of feasible tables is invariant under that permutation. The dimensions of the fixed proposal box change. The tree rule removes this particular sensitivity to ordering. In the balanced case every coordinate has the same upper bound. Every tree leaves nine independent intervals of size ten and the same acceptance probability, about one success in 433 trials.
+
+The largest ratio in the table occurs when some margins vanish. Removing zero rows and columns at the outset is another natural remedy. The factor of 100 in acceptance compares only the two stated rules. It does not measure the improvement over an implementation that already removes forced cells.
+
+\section{A three-way example}
+
+Use two identical reference layers of size three by three. In the interior family all entries are $n$. In the thin family the first row in each layer is replaced by ones, and in the degenerate family it is replaced by zeroes. Take the margins of these reference arrays as the input. The proposal uses four entries of the first layer and rounds each interval size up to a power of two. Each cell is bounded by the smaller of its capacity and the two incident sums.
+
+\tab{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Tables & Words & Exact (\%) & Trial (\%)\\\midrule
+Interior &27,541&1,048,576&2.627&2.578\\
+Thin &1,417&16,384&8.649&8.673\\
+Degenerate &217&1,024&21.191&21.264\\
+\bottomrule\end{tabular}}{Two-layer tables at $n=8$. The last column uses 100,000 attempts per row. The totals differ between families.}
+
+The smaller fibers in the last two rows also have smaller candidate spaces. A thin direction is inexpensive if it is already represented by a short field in the chosen coordinates.
+
+\section{Moments and replicated designs}
+
+For the five-category histogram we used the fixed pivot columns $0,2,4$ and exact rational coordinate maxima. The tests of divisibility and sign were both retained.
+
+\tab{\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(N,S,T)$& Points & Acceptance & Hits in 10,000\\\midrule
+$(10,20,60)$&3&$3/49$&593\\
+$(20,40,120)$&14&$1/14$&734\\
+$(10,0,0)$&1&1&10,000\\
+$(10,1,1)$&1&$1/2$&5,038\\
+$(10,20,61)$&0&0&0\\
+$(10,20,41)$&0&0&0\\
+\bottomrule\end{tabular}}{A fixed number of candidate tests, including tests on empty inputs. The production rule must establish nonemptiness before it repeats until success.}
+
+For the binary design in Chapter 5, enumeration of all cells in $\{0,\ldots,q\}$ agreed with the parity description for $q=0,\ldots,4$. At $q=4$ we obtained 20,000 accepted vectors in 32,020 proposals using a three-bit field. Frequencies for $k=0,\ldots,4$ were $3984,3974,4042,4062,3938$. The theoretical acceptance is $5/8$. The enumeration checks the parametrization. The observed frequencies alone would not establish exactness.
+
+\section{Dependence on the size of the right-hand side}
+
+For parts $(2,3,5)$ we compared the elementary proposal with a dynamic program storing completion counts for every suffix of the list of parts and every remaining sum. The latter draws a uniform rank and scans multiplicities in increasing order to decode it.
+
+\tab{\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$b$ & Acceptance & Box ($\mu$s) & DP build (ms)& DP draw ($\mu$s)\\\midrule
+100&.106113&7.31&.0128&1.48\\
+1,000&.100601&7.29&.101&9.02\\
+10,000&.100060&7.71&1.11&92.5\\
+100,000&.100006&7.66&12.3&993\\
+\bottomrule\end{tabular}}{Sample means for 1,000 box draws and 100 rank decodings per total. Building the suffix table is a separate operation.}
+
+At the first total the rank decoder is faster per draw. The scan over possible multiplicities becomes expensive for larger totals. More elaborate data structures could change the comparison. The almost flat box timings cover integers that still fit in a small number of machine words. They cannot distinguish logarithmic from constant time on an asymptotic scale.
+
+\chapter{Discussion}
+
+\section{The cost of an independent restart}
+
+Suppose the sampler at a nonempty query has one-trial acceptance probability $p$. One can turn a trial into a transition by keeping the current point on failure. If $\Pi$ is the matrix whose rows are uniform, the transition is
+\[
+ P=(1-p)I+p\Pi .
+\]
+Starting at a single point in a set of size $M$, the distance from uniform after $t$ steps is
+\[
+ (1-1/M)(1-p)^t .
+\]
+Indeed the first acceptance produces a uniform point independently of the initial one. The only residual dependence is the event of $t$ consecutive failures.
+
+For a fixed matrix the number of trials needed to reduce this distance below a fixed tolerance is bounded uniformly in the query. A trial can replace every coordinate. A local update typically changes only a few entries by small amounts. These two step counts measure different operations. For exact sampling the first accepted trial is the appropriate stopping rule.
+
+\section{Which constants matter?}
+
+The trial bound involves geometric distortion, the density of admissible residues, the cost of padding and the number of branches. Their effects can be very different. In the two-way example the residue density is one. In a one-equation partition problem divisibility alone may discard a large fraction of pairs. In replicated designs the integer coordinates can often be parametrized directly.
+
+It would be useful to obtain sharper dependence on rank and on the largest subdeterminant. An implementation may also choose among several valid boxes by comparing binary lengths. For repeated queries a small reduction in rejection can justify substantial preparation. For a single draw the choice can go the other way.
+
+\section{Further questions}
+
+How far can the matrix vary while the dependence on the right-hand side remains linear with useful constants? Can one identify a family in which varying the number of categories has polynomial cost for the present construction? The sparse and unrestricted results on two-way tables suggest comparing particular matrix families separately.
+
+Another problem concerns conditional laws with factorial weights. Even inside one box, two feasible histograms can have vastly different probabilities. A uniform bound on the fraction of feasible proposals alone does not control the cost of a weighted rejection rule. Extending the fair-bit estimate to such laws would also require a way to decide probability comparisons efficiently.

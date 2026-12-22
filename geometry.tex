@@ -1,0 +1,253 @@
+\chapter{Geometry of a prepared query}\label{geom}
+
+We now prove the statements of Part I. The construction will first be established for bounded nonnegative systems. Chapter~\ref{extend} removes this restriction. We keep the real relaxation and its integer points separate throughout.
+
+\section{A reusable intermediate statement}
+
+For a matrix $E$ with $m$ columns let
+\[
+ P(h)=\{x\in\R^m:Ex=h,\ x\ge0\},\qquad
+ F(h)=P(h)\cap\Z^m.
+\]
+We shall use an integer box in its own coordinate space, together with an injective affine map into the output space. Different boxes may use different numbers of parameters. For any box, only those parameter values that pass the associated tests are retained. We call the surviving parameter values valid.
+
+\begin{proposition}[Box representation]\label{box}
+For fixed $E$ and bounded $P(h)$, one can construct in deterministic $O_E(L)$ bit time a list of at most $s_E$ boxes, with the following properties.
+\begin{enumerate}
+\item Each box is $\prod_{j=1}^{d_i}\{0,\ldots,w_{ij}-1\}$ with $w_{ij}\ge1$. A box with no coordinates consists of one empty tuple.
+\item The map of each box is affine with a fixed rational linear part and an offset of bit length $O_E(L)$. Validity means the image is integral and nonnegative.
+\item The images of the valid subsets give a disjoint partition of $F(h)$. Every retained box has a valid point.
+\item In each box the valid fraction is at least a positive constant $\eta_E$.
+\end{enumerate}
+In particular, the list is empty precisely when $F(h)$ is empty.
+\end{proposition}
+
+The constants in this statement can be poor. The essential feature for the complexity analysis is that they do not depend on $h$. We prove the proposition at the end of Chapter 10. Its proof requires three facts. One can compute coordinate maxima using a finite list of maps. A suitable choice of the independent coordinates controls distortion. Congruences can be checked on the part of the region where all free ranges are sufficiently long.
+
+\section{Feasibility of a bounded real system}
+
+At any stage we have a system
+\[
+ Q=\{x\in\R^m:Gx=g,\ x\ge0\}
+\]
+obtained by adding equations $x_j=t_j$ to the original ones. Boundedness is inherited by intersections, including empty ones. Redundant rows are allowed. In computations we retain the right-hand sides of the redundant rows to test consistency.
+
+\begin{lemma}[Vertex lists]\label{vertices}
+For each possible $G$ there is a finite list of rational matrices $T$ such that the feasible vectors $Tg$ contain all vertices of $Q$. Each feasible candidate on the list is a vertex. If $Q$ is bounded, it is empty exactly when there are no feasible candidates. Otherwise each coordinate maximum is attained on the list.
+\end{lemma}
+
+\begin{proof}
+At a point $x$ of $Q$ let $J$ consist of the indices with $x_j=0$. Stack the equations $Gx=g$ with $x_j=0$ for $j\in J$. If their combined rank is less than $m$, there is a nonzero vector $v$ annihilated by all their left-hand sides. Its coordinates on $J$ vanish. On each remaining coordinate $x_i>0$, so there exists $\epsilon>0$ such that both $x+\epsilon v$ and $x-\epsilon v$ are nonnegative. The two points still satisfy the equations and their midpoint is $x$. Thus $x$ is not extreme.
+
+If the combined rank is $m$, the active equations have a unique common solution. In a convex decomposition of $x$, every summand with positive weight must have its coordinates in $J$ equal to zero. Each summand then satisfies the same full-rank system and equals $x$. This proves the converse.
+
+To form the list, select every possible set of $m$ independent rows from the stack of $G$ and the identity. Invert the chosen square matrix and supply zero on the right of each selected identity row. This produces $Tg$ even if the remaining equations are inconsistent. Discard a candidate if it fails any equation or has a negative coordinate. The rank criterion proves the assertions about vertices.
+
+For completeness, on a nonempty bounded $Q$ maximize one chosen coordinate and keep the face of maximizers. On that face maximize a second coordinate and continue until all coordinates have been fixed. The result is a single point. Each successive maximizer set is a face of the preceding set, so this point is a vertex of $Q$. Choosing each coordinate first in turn proves the last assertion.
+\end{proof}
+
+The preceding proof also handles a point cut out entirely by sign constraints. For example the equations $x_1+x_2=0$ and $x_3+x_4=b$ have a two-dimensional homogeneous kernel. For $b>0$ the real nonnegative slice is only one-dimensional. The vertex test will give $M_1=M_2=0$. Neither the rank used for testing candidate vertices nor the subsequent algorithm assumes that the real feasible region has the full dimension of the equality space.
+
+\section{Bit costs of the lists}
+
+\begin{lemma}[Fixed rational operations]\label{fixedops}
+A fixed finite sequence of rational affine maps with fixed coefficients, comparisons, integer floors, and residues modulo fixed positive integers on integers of total length $L$ can be evaluated in $O(L)$ bit operations. Intermediate numerators have $O(L)$ bits and rational denominators can be chosen independently of the input.
+\end{lemma}
+
+\begin{proof}
+For a single map, clear denominators by their fixed common multiple. The numerator is a fixed sum of fixed integer multiples of the arguments and a constant. Multiplication by a fixed integer can be done by a fixed number of shifts and additions. The sum grows in length by at most a constant. Comparisons can be reduced to sign tests after the same clearing of denominators.
+
+For division by a positive constant $a$, scan an unsigned numerator from the most significant bit. If the remainder before a bit is $r$, the next remainder is determined by $2r$ plus the bit and at most one subtraction of $a$. Since $0\le r<a$, this uses a fixed number of operations per bit. For a negative numerator first divide the absolute value, then correct the sign and subtract one from the truncated quotient if the division was inexact. This implements floor division, including the convention that the remainder is nonnegative.
+
+Composition through a fixed number of stages preserves all the bounds. No reduction of an input-dependent rational to lowest terms is necessary.
+\end{proof}
+
+There are only finitely many stacks $G$ because at most one equation per coordinate will be added. At a given node we evaluate a fixed list, test candidates, and compare their entries using Lemma~\ref{fixedops}. Even a quadratic sort of the $m$ maxima costs $O_E(L)$ bits of work. Sorting a number of keys that depends on $L$ would need a separate estimate.
+
+\section{Coordinate functions on the kernel}
+
+Let $V=\ker_{\R}G$ have dimension $d$ and let $\lambda_i(v)=v_i$ for $v\in V$. The $\lambda_i$ span the dual space $V^*$ because a vector whose coordinates all vanish is zero. In particular a maximal independent sublist has exactly $d$ elements.
+
+Choose any basis sublist with indices $S$. A solution of $Gx=g$ is then uniquely determined by its entries $x_S=y$. To see existence for arbitrary real $y$, fix one solution $x^0$. The map $v\mapsto v_S$ from $V$ to $\R^d$ is injective by the dual-basis property, hence surjective by dimension. Add the unique $v$ with $v_S=y-x^0_S$. Nonnegativity is a subsequent test.
+
+The equality solution thus has a map
+\[
+ x=u(g)+Cy,\qquad C_{S,\cdot}=I_d,\quad u_S(g)=0 .
+\]
+Here $C$ denotes a matrix. We use $C_*$ below for the scalar bound denoted by $C$ in Chapter 4. The map is rational because we can select independent rows of $G$ and append the coordinate equations. The resulting square system has a fixed invertible integer matrix. Its inverse supplies the coefficients. The map is needed only on consistent right-hand sides.
+
+\chapter{Choosing coordinates across scales}
+
+\section{The selection rule}
+
+For a nonempty bounded node write $M_i=\max_Q x_i$. Order the coordinates by increasing $M_i$ and take the first possible independent sublist as in Procedure 1. The following implication relates a property of the linear space to a property of the particular right-hand side.
+
+\begin{lemma}[Order of dependence]\label{order}
+In the recovery map determined by this rule,
+\[
+ C_{ij}\ne0\quad\Longrightarrow\quad M_j\le M_i
+ \qquad(j\in S).
+\]
+Here and below columns of $C$ are labelled by their original coordinate indices.
+\end{lemma}
+
+\begin{proof}
+For $i\in S$, the row of $C$ is the coordinate row for $i$, and there is nothing to check. For $i\notin S$, look at the moment the scan reaches $i$. The restriction $\lambda_i$ belongs to the span of the functions already selected. Hence
+\[
+ \lambda_i=\sum_{j\in S_{\rm old}}\gamma_j\lambda_j,
+\]
+where $S_{\rm old}$ consists of the earlier selections. This includes the zero functional and the empty sum. Extend the coefficient list by zero on all later selections.
+
+Now take differences of solutions in the recovery map. As the differences range over $V$ we obtain
+$\lambda_i=\sum_{j\in S}C_{ij}\lambda_j$.
+Expressions in the selected dual basis are unique. The coefficients at later indices must therefore vanish. Every earlier index has maximum at most $M_i$, including the possibility of equality.
+\end{proof}
+
+One cannot infer this implication just from a bound on the entries of $C$. A coefficient of absolute value one can transmit the full length of a very long interval into a coordinate that can tolerate little change. The ordering prevents that situation by assigning zero to such a coefficient.
+
+\section{One point with simultaneous slack}
+
+The following construction uses $m$ maximizers, which need not be distinct. It works even for a node in which several coordinates vanish everywhere.
+
+\begin{lemma}[Center]\label{center}
+There is a point $p\in Q$ such that
+\[
+ M_i/m\le p_i\le M_i \qquad(1\le i\le m).
+\]
+\end{lemma}
+\begin{proof}
+For each $i$ choose $v^{(i)}$ attaining $M_i$. Take $p=m^{-1}\sum_i v^{(i)}$. Convexity gives $p\in Q$. In its $i$th coordinate one summand is $M_i$ and all the others are nonnegative. This proves the lower bound. The upper bound is the definition of $M_i$.
+\end{proof}
+
+For the strip of Chapter 4 with $N=4,s=1$, the four maximizers can be chosen as
+\[
+ (4,0,0,1),\quad(0,4,0,1),\quad
+ (0,3,1,0),\quad(4,0,0,1).
+\]
+Their mean has $p_3=1/4$ even though three of the four chosen vertices lie on the face $x_3=0$. The construction aims only for simultaneous lower bounds. A centroid with respect to volume would be more expensive and would require a convention when the dimension changes.
+
+\section{An inner box}
+
+Fix $C_*\ge1$ bounding $\sum_{j\in S}|C_{ij}|$ for every row of every recovery map for every possible stack. Such a constant exists by the finiteness established in Chapter 8. Set $\delta=1/(2mC_*)$ and put
+\[
+ B_{\rm in}=\prod_{j\in S}
+ [p_j-\delta M_j,p_j+\delta M_j].
+\]
+The outer real box is $B_{\rm out}=\prod_{j\in S}[0,M_j]$. The dimensions may include zero-width intervals.
+
+\begin{lemma}[Containment]\label{inner}
+Every $y$ of the inner box recovers a point of $Q$. Consequently
+\[
+ B_{\rm in}\subseteq \{x_S:x\in Q\}\subseteq B_{\rm out}.
+\]
+\end{lemma}
+\begin{proof}
+The recovery map always satisfies the equations. For each $i$,
+\begin{align*}
+ |x_i-p_i|
+ &\le \sum_{j\in S}|C_{ij}|\,|y_j-p_j|\\
+ &\le \delta\sum_{j\in S}|C_{ij}|M_j\\
+ &\le \delta C_* M_i=M_i/(2m).
+\end{align*}
+The third inequality uses Lemma~\ref{order} for each nonzero term separately. When $M_i=0$, every term vanishes and the recovered coordinate is exactly zero. Otherwise $x_i\ge M_i/(2m)$ by Lemma~\ref{center}. This proves nonnegativity. Projection of any point of $Q$ necessarily belongs to the outer box.
+\end{proof}
+
+\fig{\begin{tikzpicture}[x=.93cm,y=.93cm]
+\draw[navy,thick] (0,0) rectangle (7,3);
+\filldraw[fill=sea!13,draw=sea,thick](0,0)--(7,0)--(4,3)--(0,3)--cycle;
+\draw[rust,very thick] (1.5,1) rectangle (3.5,2);
+\fill[rust](2.5,1.5)circle(2pt) node[right]{$p_S$};
+\node at (5.95,2.3){outer};
+\node[sea] at (2.3,.48){feasible projection};
+\end{tikzpicture}}{The outer box supports proposals. The inner rectangle illustrates the region used to count guaranteed successes. Its location need never be computed by the sampler.}
+
+\section{Why an argument about volume stops here}
+
+When all $M_j$ are positive the ratio of the real volumes of the boxes is $(2\delta)^d$. The ratio alone does not guarantee even one integer point. A feasible point with integral free coordinates must also give integral values for the recovered coordinates. Moreover an interval of positive length can lie strictly between two integers.
+
+These problems have different remedies. Congruences restrict the allowable integer parameters to a fixed collection of residue classes. Short coordinate intervals are split off before the interior estimate is used. In particular, we shall never round the center $p$ independently in all its coordinates. Such rounding need not preserve any of the equations.
+
+There is a useful special case. When $M_j=0$ for a selected coordinate, all real solutions in $Q$ satisfy $x_j=0$. Appending precisely this equation changes nothing in $Q$ and reduces the dimension of the equality space. Thus the same operation handles an actual dimension drop and a narrow positive interval that contains a single integer.
+
+\chapter{Thin fibers and congruences}
+
+\section{Finite branching}
+
+Choose a common positive denominator $D$ for all recovery maps, including their dependence on the right-hand side. Use $K=\lceil D/\delta\rceil$. At a node of positive equality-space dimension, split on a selected $j$ with $M_j<K$, if there is one. The possible values are the integers $t$ from zero through $\lfloor M_j\rfloor$.
+
+\begin{lemma}[Disjointness and depth]\label{branches}
+The integer solutions of a split node are partitioned by its children. A branch has at most $\dim\ker E$ splits. There are at most $K^{\dim\ker E}$ terminal nodes when the root is included as a leaf in the absence of splits.
+\end{lemma}
+\begin{proof}
+Each integer point has exactly one value of $x_j$ in the given range. Appending its value leaves it feasible. Points in different children have different values in that coordinate. This proves both coverage and disjointness.
+
+The function $\lambda_j$ is a member of an independent list on the current kernel. In particular it is nonzero there. Its kernel within that space has codimension one. Appending $x_j=t$ therefore lowers the homogeneous dimension by one, whether or not the new real region is empty. There are at most $K$ children because $K$ is an integer and $M_j<K$. The depth and leaf bounds follow by induction.
+\end{proof}
+
+The same estimate works when only one integer is available at several successive splits. In a chain of such nodes the rank increases at each step. A coordinate already fixed has zero restriction on the new kernel, so it cannot be selected again. Each new right-hand side contains the original input and a bounded number of integers less than $K$.
+
+\section{Admissible residues}
+
+At a node with no remaining short free coordinates write the reconstruction as
+\[
+ x_i=\frac{g_i'+\sum_{j\in S}G'_{ij}y_j}{D}.
+\]
+The numerator offsets are integers computed by a fixed linear map of the current right-hand side. Let
+\[
+ \mathcal R=\{r\in\{0,\ldots,D-1\}^{S}:
+                       g'+G'r\equiv0\pmod D\}.
+\]
+A modulus of one gives just the all-zero residue vector.
+
+\begin{lemma}\label{res}
+For integral $y$, the recovered vector is integral exactly when $y$ reduces modulo $D$ to a member of $\mathcal R$. The set $\mathcal R$ can be computed in $O_E(L)$ bit time.
+\end{lemma}
+\begin{proof}
+Write $y=r+Dz$ by coordinatewise division. The reconstructed vector is $(g'+G'r)/D+G'z$. The second term is an integer vector. The first is integral if and only if every component of its numerator is divisible by $D$. For the cost, compute $g'$ modulo $D$ and inspect all $D^{|S|}$ possible residues. This number is a fixed constant, as are the coefficients of the residual test.
+\end{proof}
+
+The computation can instead store the admissible lists indexed by the vector $g'\bmod D$. This trades a large constant amount of storage for a shorter query. The theorem permits either implementation.
+
+\section{From a congruence to an integer point}
+
+\begin{lemma}[Interval count]\label{int}
+For $a\in\R$, $\ell\ge0$, and $r\in\Z$, the interval $[a,a+\ell]$ contains at least $\lfloor\ell/D\rfloor$ elements of $r+D\Z$.
+\end{lemma}
+\begin{proof}
+Subtract $r$ and divide by $D$. If the rescaled length is $u$ and the left endpoint is $v$, the integers starting at $\lceil v\rceil$ and ending at $\lceil v\rceil+\lfloor u\rfloor-1$ all lie in the interval. The list is empty when $\lfloor u\rfloor=0$.
+\end{proof}
+
+\begin{lemma}[A positive fraction]\label{fraction}
+Suppose $d=|S|>0$ and $M_j\ge K$ for all $j\in S$. The node has integer points if and only if $\mathcal R$ is nonempty. In that case the fraction of valid integer points in the outer box is at least
+\[
+ \left(\frac{\delta}{2D}\right)^d .
+\]
+\end{lemma}
+\begin{proof}
+Necessity follows from Lemma~\ref{res}. For sufficiency choose one $r\in\mathcal R$. The inner interval for $j$ has length $2\delta M_j$. Lemma~\ref{int} supplies at least
+\[
+ \left\lfloor\frac{2\delta M_j}{D}\right\rfloor
+ \ \ge\ \frac{\delta M_j}{D}
+\]
+values with the specified residue. Indeed $\delta M_j/D\ge1$, and $\lfloor 2v\rfloor\ge v$ for $v\ge1$.
+
+Every combination of these one-dimensional choices lies in the inner box. By Lemma~\ref{inner} its image is nonnegative, and by the chosen residue it is integral. Distinct choices give distinct images because the entries at $S$ recover all the chosen values. The number of valid choices is at least $\prod_j(\delta M_j/D)$.
+
+The integer outer box has size $\prod_j(\lfloor M_j\rfloor+1)$. Each factor is at most $2M_j$ because $M_j\ge1$. Division gives the asserted fraction. In particular the lower bound counts a nonempty set of choices.
+\end{proof}
+
+\section{Completing the representation}
+
+\begin{proof}[Proof of Proposition~\ref{box}]
+Construct the tree by Procedure 2. Empty real nodes contribute nothing. For a zero-dimensional equality space the unique real candidate, if feasible, is checked for integrality. Retain its empty tuple if the test succeeds. Its valid fraction is one.
+
+Every other terminal node has all selected maxima at least $K$. Lemma~\ref{fraction} permits us to discard exactly those with no admissible residue. Take the integer outer box of each retained node. Its map is injective and its valid images are exactly the node's solutions. Lemma~\ref{branches} gives disjointness across leaves and the bound on the size of the list. With $d_0=\dim\ker E$, one can use
+\[
+ s_E=K^{d_0},\qquad \eta_E=(\delta/(2D))^{d_0}.
+\]
+The conventions for a system with no variables are $s_E=\eta_E=1$.
+
+The fixed list of vertex maps and the rank tests handle each node by Lemmas~\ref{vertices} and \ref{fixedops}. Offsets and integer endpoints have $O_E(L)$ bits. Lemma~\ref{res} includes the cost of the integral test. The number of nodes is bounded by the fixed sum $1+K+\cdots+K^{d_0}$. This proves the stated deterministic cost, including the empty case.
+\end{proof}
+
+The proof above never estimates the size of a box by multiplying its input-dependent widths in the implementation. Products appear only in the analysis. In Chapter 11 the corresponding sampling operation will use additions of binary field lengths.

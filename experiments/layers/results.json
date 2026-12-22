@@ -1,0 +1,206 @@
+[
+  {
+    "kind": "internal",
+    "n": 1,
+    "bounds": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "fiber": 31,
+    "expanded_box": 256,
+    "exact_rate": 0.12109375,
+    "hits": 12027,
+    "trials": 100000,
+    "observed": 0.12027,
+    "se": 0.0010316494254878326
+  },
+  {
+    "kind": "internal",
+    "n": 2,
+    "bounds": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "fiber": 217,
+    "expanded_box": 4096,
+    "exact_rate": 0.052978515625,
+    "hits": 5416,
+    "trials": 100000,
+    "observed": 0.05416,
+    "se": 0.0007083204960127274
+  },
+  {
+    "kind": "internal",
+    "n": 4,
+    "bounds": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "fiber": 2191,
+    "expanded_box": 65536,
+    "exact_rate": 0.0334320068359375,
+    "hits": 3330,
+    "trials": 100000,
+    "observed": 0.0333,
+    "se": 0.0005684567508162721
+  },
+  {
+    "kind": "internal",
+    "n": 8,
+    "bounds": [
+      16,
+      16,
+      16,
+      16
+    ],
+    "fiber": 27541,
+    "expanded_box": 1048576,
+    "exact_rate": 0.02626514434814453,
+    "hits": 2578,
+    "trials": 100000,
+    "observed": 0.02578,
+    "se": 0.0005057201453424182
+  },
+  {
+    "kind": "thin",
+    "n": 1,
+    "bounds": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "fiber": 31,
+    "expanded_box": 256,
+    "exact_rate": 0.12109375,
+    "hits": 12296,
+    "trials": 100000,
+    "observed": 0.12296,
+    "se": 0.0010316494254878326
+  },
+  {
+    "kind": "thin",
+    "n": 2,
+    "bounds": [
+      2,
+      2,
+      4,
+      4
+    ],
+    "fiber": 103,
+    "expanded_box": 1024,
+    "exact_rate": 0.1005859375,
+    "hits": 9997,
+    "trials": 100000,
+    "observed": 0.09997,
+    "se": 0.0009511488142096698
+  },
+  {
+    "kind": "thin",
+    "n": 4,
+    "bounds": [
+      2,
+      2,
+      8,
+      8
+    ],
+    "fiber": 373,
+    "expanded_box": 4096,
+    "exact_rate": 0.091064453125,
+    "hits": 8985,
+    "trials": 100000,
+    "observed": 0.08985,
+    "se": 0.0009097896377847171
+  },
+  {
+    "kind": "thin",
+    "n": 8,
+    "bounds": [
+      2,
+      2,
+      16,
+      16
+    ],
+    "fiber": 1417,
+    "expanded_box": 16384,
+    "exact_rate": 0.08648681640625,
+    "hits": 8673,
+    "trials": 100000,
+    "observed": 0.08673,
+    "se": 0.0008888579582484572
+  },
+  {
+    "kind": "degenerate",
+    "n": 1,
+    "bounds": [
+      0,
+      0,
+      2,
+      2
+    ],
+    "fiber": 7,
+    "expanded_box": 16,
+    "exact_rate": 0.4375,
+    "hits": 43812,
+    "trials": 100000,
+    "observed": 0.43812,
+    "se": 0.0015687375497513917
+  },
+  {
+    "kind": "degenerate",
+    "n": 2,
+    "bounds": [
+      0,
+      0,
+      4,
+      4
+    ],
+    "fiber": 19,
+    "expanded_box": 64,
+    "exact_rate": 0.296875,
+    "hits": 29594,
+    "trials": 100000,
+    "observed": 0.29594,
+    "se": 0.0014447845319458539
+  },
+  {
+    "kind": "degenerate",
+    "n": 4,
+    "bounds": [
+      0,
+      0,
+      8,
+      8
+    ],
+    "fiber": 61,
+    "expanded_box": 256,
+    "exact_rate": 0.23828125,
+    "hits": 23936,
+    "trials": 100000,
+    "observed": 0.23936,
+    "se": 0.0013472315907016043
+  },
+  {
+    "kind": "degenerate",
+    "n": 8,
+    "bounds": [
+      0,
+      0,
+      16,
+      16
+    ],
+    "fiber": 217,
+    "expanded_box": 1024,
+    "exact_rate": 0.2119140625,
+    "hits": 21264,
+    "trials": 100000,
+    "observed": 0.21264,
+    "se": 0.0012923099187685055
+  }
+]

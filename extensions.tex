@@ -1,0 +1,207 @@
+\chapter{General constraints and formulas}\label{extend}
+
+\section{A bounded witness for feasibility}
+
+We remove the assumption that the real region is bounded. We need to test whether any integer point exists in a potentially unbounded region. The following proof also gives an elementary way to choose a witness bound without computing rays of a cone.
+
+\begin{lemma}[A short description of one solution]\label{small}
+For each fixed integer matrix $E$ there is an effectively computable integer $c_E\ge1$ such that, if $Ez=h$ has a nonnegative integral solution, it has one satisfying
+\[
+ 0\le z_i\le B(h)=c_E(1+\|h\|_1)
+\]
+for every $i$.
+\end{lemma}
+\begin{proof}
+For every dependent subset $J$ of columns choose a nonzero integer relation $v^J$ supported on $J$. To obtain one, solve the homogeneous system over the rationals and clear denominators. Extend by zero off $J$ and orient the sign so that the first nonzero component is positive. Choose $K_0\ge1$ larger than every absolute component in this finite list. If there are no dependent subsets take $K_0=1$.
+
+Among the nonnegative integral solutions choose the lexicographically least $z$. It exists by successively minimizing the first coordinate, the second coordinate among those minimizing the first, and so on. Let $J$ be the coordinates for which $z_i\ge K_0$. If their columns were dependent, $z-v^J$ would still be integral, nonnegative and a solution. Its first changed coordinate would be smaller, contradicting the choice of $z$.
+
+Thus $E_J$ has independent columns. Each remaining coordinate is bounded by $K_0-1$. Write
+\[
+ E_Jz_J=h-\sum_{i\notin J}E_i z_i ,
+\]
+where $E_i$ denotes a column. For $J$ nonempty use a fixed rational left inverse of $E_J$. The norm of the right-hand side is bounded by $\|h\|_1$ plus a fixed constant. There are only finitely many possible left inverses in the chosen list. Taking the largest resulting bound, and allowing for the small coordinates and $J=\varnothing$, gives $c_E$.
+\end{proof}
+
+The lexicographic solution is an existence device. To use the bound, impose $z_i+s_i=B(h)$ with nonnegative integer slacks. The new system is bounded and has fixed coefficients. Its right-hand side has length $O_E(L)$. The deterministic part of Theorem~\ref{bounded} decides feasibility. This test does not purport to sample a uniform point of an unbounded set.
+
+\section{Recession and the classification problem}
+
+For a system $Ax=b,\ Hx\le h$ on signed integer variables define the fixed cone
+\[
+ \mathcal C=\{v\in\R^m:Av=0,\ Hv\le0\}.
+\]
+If a real feasible point exists and $\mathcal C$ contains a nonzero vector, the ray along that vector stays feasible. Conversely if there is a sequence of feasible points whose norms tend to infinity, divide each by its norm and take a convergent subsequence on the unit sphere. Its limit has unit norm, satisfies the homogeneous equalities and satisfies the homogeneous inequalities. Thus a feasible real system is bounded exactly when $\mathcal C=\{0\}$.
+
+A nonzero cone contains a nonzero integer direction. Indeed impose $v_i\ge1$ or $v_i\le-1$ for some coordinate and test the finitely many choices. At least one system is feasible by scaling. A feasible rational system of linear inequalities has a rational solution: eliminate variables by comparing lower and upper bounds, then on back substitution choose a rational endpoint or a rational point in the allowed interval. Clear denominators to obtain an integral direction. This cone test can be performed before any right-hand side is supplied.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use nonnegativity as the inequalities defining the fixed cone. If it is trivial, every nonempty relaxation is bounded. Apply Theorem~\ref{bounded}, which also handles the empty relaxation. Otherwise test integer feasibility using Lemma~\ref{small} and the bounded system with complementary slacks. If infeasible, report emptiness. If feasible, add nonnegative multiples of the fixed nonzero integer direction to any feasible integer point. The resulting points are all distinct, so report infinity. Computing the witness bound and forming the bounded instance take $O_A(L)$ operations on bits by Lemma~\ref{fixedops}. This covers every right-hand side.
+\end{proof}
+
+\section{Signed variables and inequalities}
+
+\begin{proof}[Proof of Theorem~\ref{ineq}]
+In the case of a nontrivial cone, use $x=u-v$ and $Hx+s=h$ with $u,v,s$ nonnegative for feasibility alone. Every integer $x$ has such a signed decomposition, and when it satisfies the inequalities the slack vector is integral and nonnegative. Conversely every feasible triple gives a feasible signed vector. Lemma~\ref{small} and the bounded feasibility test decide whether a triple exists. A nonempty original set is infinite by the integral direction argument.
+
+Suppose now the cone is trivial. Compute the vertices of the real system by solving all full-rank choices of active rows and testing all constraints. The argument of Lemma~\ref{vertices} applies with active inequality rows in place of coordinate rows. A null vector of the active rows can be followed a small distance in either direction since each inactive inequality has strict slack. A bounded nonempty region has a vertex by the successive maximization argument. If the list is empty, report emptiness.
+
+For each coordinate take $\ell_i$ equal to the floor of the minimum over vertices. It is a valid lower bound on all integer points. Form
+\[
+ z=x-\ell,\qquad s=h-Hx,\qquad
+ Az=b-A\ell,\qquad Hz+s=h-H\ell.
+\]
+The new variables are nonnegative and the integer map is bijective. In particular $x$ determines every entry of $z$ and $s$. The real standard-form system is bounded because it is an affine image of the bounded real feasible set. If the integer points are empty, Theorem~\ref{bounded} detects this. Otherwise applying its uniform sampler and adding $\ell$ to $z$ produces the required law.
+
+All row choices and inverse matrices are fixed. Minima, translations, and all new right-hand sides use $O_{A,H}(L)$ bit operations. The output transformation has the same bound.
+\end{proof}
+
+The use of $x=u-v$ in the feasibility step deserves emphasis. Even the integer $x=0$ has representations $(u,v)=(t,t)$ for every $t\ge0$. Bounding both variables introduces a multiplicity depending on $x$. The translation by a lower bound avoids this issue in the part of the proof that generates a point.
+
+\section{Fixed logical conditions}
+
+A Presburger formula may compare integer linear expressions, combine comparisons by Boolean operations, and quantify integer variables. Congruences with fixed positive moduli may also be used. We record the elimination argument to make explicit which constants enter the preprocessing.
+
+\begin{lemma}[Elimination with fixed coefficients]\label{elim}
+A fixed Presburger formula in the free variables $(x,t)$ is equivalent to a fixed Boolean combination of integer linear inequalities and congruences with constant moduli in those same free variables.
+\end{lemma}
+\begin{proof}
+It suffices to eliminate one existential variable $y$ from a quantifier-free formula, since a universal quantifier can be expressed by negation and existence. Expand into a finite disjunction of conjunctions. Replace strict inequalities by shifting the integral bound by one. Split disequalities into two inequalities in separate clauses and the negation of a congruence into the other residues. Work on one resulting conjunction.
+
+Collect all inequalities containing $y$ as $a y\le f(x,t)$, moving terms to the other side and retaining zero-coefficient conditions separately. Let $M$ be a common multiple of all the congruence moduli, or one if none occur. Split into $y=M z+r$ with $0\le r<M$. Every congruence then becomes a condition on $(x,t)$ only. The remaining bounds on $z$ are floors of rational upper bounds or ceilings of rational lower bounds with fixed positive denominators.
+
+For each numerator, split into its possible residues modulo its denominator. The residue condition is a linear congruence in $(x,t)$. On a residue choice each floor or ceiling is a rational affine expression with a constant denominator and integer values. An integer $z$ exists exactly when every lower endpoint is at most every upper endpoint. If either list is empty, this condition is vacuous. Clearing positive constant denominators gives integer inequalities. Taking the disjunction of the finitely many choices finishes elimination of $y$. Iteration from the innermost quantifiers proves the assertion.
+\end{proof}
+
+All expansions in this proof concern the fixed syntax. They may be extremely large. Their size is independent of the lengths of the actual parameters. For example $\exists y\ (2y=x+t)$ becomes the single congruence $x+t\equiv0\bmod 2$. A term $ty$ with both $t$ and $y$ variable would obstruct the fixed denominator step.
+
+\section{Making the pieces disjoint}
+
+A direct union of lists for overlapping clauses would generally bias the sampler. A point lying in three clauses would acquire three successful codes. Instead record the truth value of every inequality in the quantifier-free formula. For an atom $a\cdot x\le f(t)$ the false case is $-a\cdot x\le-f(t)-1$. Distinct truth vectors give disjoint sets.
+
+Let $D_0$ be a positive common multiple of all moduli in the quantifier-free formula. Fix residues $r$ for every component of $x$ modulo $D_0$ and substitute
+\[
+ x=D_0 z+r,\qquad z\in\Z^n.
+\]
+For this residue vector the truth of each congruence can be computed from $t$. Together with the inequality truth vector this decides whether the original formula is satisfied on the whole piece. Keep just the successful choices. Each has fixed inequality coefficients and a right-hand side affine in $t$.
+
+\begin{proof}[Proof of Theorem~\ref{pres}]
+Preprocess by Lemma~\ref{elim}. Use the disjoint construction just given. For each of the fixed number of possible pieces, classify it by Theorem~\ref{ineq}. If any is infinite the union is infinite. If all are empty the union is empty. These tests take deterministic linear time since the pieces have right-hand sides of length $O_\varphi(L)$.
+
+In the remaining case collect the prepared boxes for all finite nonempty pieces from the proof of Theorem~\ref{ineq}. For validity, keep the original standard-form sign and integrality tests. Compose the output maps with the inverse translation and $z\mapsto D_0z+r$. Each map is injective on valid tuples, and distinct pieces have disjoint images. Each box has size at most a constant times the number of outputs in its own piece, hence at most a constant times the total number of outputs. Use one common header and payload for the entire list. Lemma~\ref{pad} and Proposition~\ref{success} apply with the largest of finitely many constants. This gives exact uniformity and the expected linear time bound.
+\end{proof}
+
+For example, the formula $0\le x\le t$ and $\exists y\ (0\le y\le x)$ has $t+1$ possible outputs for $t\ge0$. Uniform sampling of the pairs and forgetting $y$ would give weight proportional to $x+1$. Eliminating $y$ before constructing the pieces is what makes all $t+1$ outputs equally likely.
+
+\section{An overlapping union}
+
+Consider a different formula, with a single nonnegative parameter $t$,
+\[
+ 0\le x\le t,\qquad
+ (\,\exists u\ (x=2u)\,)\ \lor\ (\,\exists v\ (x=3v)\,).
+\]
+The even numbers and the multiples of three overlap. Sampling from their concatenated lists weights every multiple of six twice. Instead the allowed residues modulo six are $0,2,3,4$. For a residue $a$ use $x=6z+a$ with
+\[
+ 0\le z\le\lfloor(t-a)/6\rfloor.
+\]
+Discard a residue if its upper bound is negative. The four possible intervals are disjoint in output space even though they can overlap in the parameter $z$.
+
+At $t=10$ the points are $0,2,3,4,6,8,9,10$. Every residue class used here contributes two points. At $t=12$ only the class of zero has gained a point. Keeping the old class probabilities would then be incorrect. The common code automatically adjusts the mass assigned to each class. The modulus stays fixed throughout this change of input.
+
+\chapter{Totally unimodular systems}\label{tu}
+
+\section{Rounding inside a feasible slice}
+
+A matrix is totally unimodular if every square minor is $0$, $1$ or $-1$. The standard integrality theorem for these matrices is particularly useful with integer bounds on individual coordinates \cite{Schrijver}. We give the exact form needed here.
+
+\begin{lemma}\label{round}
+Suppose $E$ is totally unimodular, $h$ is integral and $P(h)$ is nonempty and bounded. For any real point $x\in P(h)$ and any coordinate subset $S$ there is an integer point $z\in P(h)$ with
+\[
+ \lfloor x_j\rfloor\le z_j\le\lceil x_j\rceil
+ \qquad(j\in S).
+\]
+\end{lemma}
+\begin{proof}
+Intersect the region with the displayed bounds. It remains nonempty because it contains $x$, and boundedness is inherited. At a vertex select $m$ linearly independent active equations. Their coefficient rows are rows of $E$ and signed coordinate rows. Expanding along coordinate rows reduces the determinant up to sign to a minor of $E$ or to the determinant of the empty matrix. Since the selected matrix is nonsingular the determinant is $1$ or $-1$. The right-hand side is integral, so the vertex is integral by Cramer's rule.
+\end{proof}
+
+\section{Counting nearby points}
+
+\begin{theorem}[A single box]\label{single}
+Suppose $E$ is a fixed totally unimodular matrix with $m$ columns and $d=m-\operatorname{rank}E>0$. If $P(h)$ is nonempty and bounded and $h$ is integral, Procedure 1 alone supplies an outer integer box whose valid fraction is at least
+\[
+ (6md)^{-d}.
+\]
+Rounding every side size up to a power of two gives valid fraction at least $(12md)^{-d}$. No thin-coordinate splits are required.
+\end{theorem}
+
+\begin{proof}
+Use independent rows of $E$. The columns outside $S$ form a square nonsingular matrix on these rows. Indeed a dependence supported there would give a nonzero kernel vector vanishing on $S$. Its determinant is therefore $\pm1$. Solving for the complementary columns, Cramer's rule writes the variable coefficients as signed minors divided by this determinant. Hence $|C_{ij}|\le1$. On selected rows the coefficients are identity entries. We may take $C_*=d$ and $\delta=1/(2md)$.
+
+Every maximum $M_j$ is integral by the vertex argument in Lemma~\ref{round}. In each inner interval of length $2\delta M_j$ place a grid starting at the left endpoint and proceeding in steps of three. There are
+\[
+ q_j=1+\lfloor 2\delta M_j/3\rfloor
+ \ge \max(1,2\delta M_j/3)
+ \ge \delta(M_j+1)/3
+\]
+positions. The last inequality follows from $2M_j\ge M_j+1$ when $M_j\ge1$ and from $q_j=1$ when $M_j=0$.
+
+Take the Cartesian product of these grids. Each grid point is in the inner box so has a real feasible reconstruction by Lemma~\ref{inner}. Apply Lemma~\ref{round} on its selected coordinates. Each selected value changes by less than one. Distinct grid points differ by at least three in some coordinate, so no integer point can serve as the rounded image of two different grid points. Thus the integer fiber contains at least $\prod_j q_j$ points. Dividing by $\prod_j(M_j+1)$ gives $(\delta/3)^d$. The expansion to binary fields increases the number of tuples by at most $2^d$, proving the second estimate.
+\end{proof}
+
+The grid is used only to prove a bound. In particular a sampler need not find a rounding of any particular real point. For $d=0$ the unique feasible solution is integral. An empty relaxation is detected before either case.
+
+\section{A tree for transportation tables}
+
+\begin{proof}[Proof of Corollary~\ref{tree}]
+Change the signs of the column-sum equations. The resulting matrix is a directed incidence matrix. For any square submatrix, a column with at most one nonzero entry allows expansion and induction on size. If every column has two nonzero entries, they are opposite in sign and the rows sum to zero. This proves total unimodularity. The complete bipartite graph is connected and a spanning tree has $r+c-1$ independent columns, by successive removal of leaves. All incidence columns have zero sum, so the rank is exactly $r+c-1$.
+
+For a complete table the bound $x_{ij}\le\min(a_i,b_j)$ is attained. Place this minimum in the cell. At least one incident margin is now exhausted. Remove exhausted vertices and fill the remaining complete table by repeating the same operation. The remaining totals agree throughout. This proves feasibility and the claimed maxima, including zero margins.
+
+Fix a maximum-weight spanning tree $T$. Its complementary edges give free coordinates. Once they are specified, subtract their contributions from the prescribed balances. At each tree leaf the incident edge is forced. Removing it and updating its neighbor leaves the final vertex consistent because the signed total balance is zero. Every integral assignment therefore yields integral tree values, possibly negative.
+
+Vary one non-tree edge $e$ by one unit. The compensating changes lie on the unique cycle created by inserting $e$ into $T$, alternating in sign. This follows by checking the balance at each cycle vertex and invoking uniqueness on the tree. Hence a tree edge $f$ depends on $e$ only when $f$ belongs to this cycle. In that case $M_e\le M_f$ because otherwise replacing $f$ by $e$ would increase the tree weight.
+
+This is precisely the order property of Lemma~\ref{order}. The proof of Theorem~\ref{single} consequently applies to this choice of coordinates. Uniform independent off-tree values give each feasible table one proposal with the same probability. Conditioning on success proves uniformity.
+\end{proof}
+
+\section{Capacities and missing arcs}
+
+On a fixed directed graph the incidence matrix $B$ has the same minor property. The matrix for complementary capacity slacks is
+\[
+ \begin{pmatrix} B&0\\ I&I\end{pmatrix}.
+\]
+Expand any square minor along its slack columns, then along any remaining rows of the lower identity block. Every surviving determinant is, up to sign, a minor of $B$ or equals one in absolute value. This proves the claim on network flows in Chapter 5. With capacities or missing arcs the simple incident-margin formula for a maximum can fail. Procedure 1 computes the true maxima instead.
+
+\chapter{Lower bounds and optimality}
+
+\section{Entropy of a stopping rule}
+
+\begin{lemma}\label{entropy}
+Every algorithm using independent fair bits to produce a uniform output on a fixed finite nonempty set $F$ has expected bit consumption at least $\log_2|F|$, provided it halts almost surely and has no other source of randomness.
+\end{lemma}
+\begin{proof}
+Fix the input. The stopping prefixes form a prefix-free set. A prefix $w$ at which the algorithm stops has probability $2^{-|w|}$. Its output is determined by $w$. For each $x\in F$ all leaves producing $x$ have total mass $1/|F|$. In particular each such leaf has probability at most $1/|F|$, so $|w|\ge\log_2|F|$. Taking the expectation proves the claim, even if the expected length is infinite.
+\end{proof}
+
+For a nonuniform law the same argument bounds the length at each leaf by the negative logarithm of the probability of its output. Averaging yields the usual entropy lower bound. The uniform case also shows why a precomputed deterministic table cannot replace the randomness needed for an independent draw.
+
+\section{Dilation families}
+
+\begin{proposition}\label{dilate}
+Let $P=\{x\ge0:Ax=b_0\}$ be a bounded nonempty rational polytope of affine dimension $d>0$. Along positive integers $n$ for which $nP$ contains an integer point,
+\[
+ |nP\cap\Z^m|=\Theta_P(n^d).
+\]
+\end{proposition}
+\begin{proof}
+The linear space $V$ parallel to the affine hull is rational, since it is spanned by differences of rational vertices. Select $d$ coordinate functions giving an injection on $V$. Each corresponding entry on $nP$ is bounded by a constant times $n$, so there are $O_P(n^d)$ possible integer tuples.
+
+For the lower bound choose a relative interior point $p$ and $\rho>0$ such that the ball about $p$ in the affine hull of radius $\rho$ lies in $P$. Choose $d$ independent integer vectors $v_i$ spanning $V$ over the reals by clearing denominators. They need not generate the entire integer lattice. For an admissible $n$ take any $z\in nP\cap\Z^m$. Write $np-z=\sum_i a_i v_i$ and round the $a_i$ to nearest integers. The resulting point
+\[
+ z'=z+\sum_i\lfloor a_i+1/2\rfloor v_i
+\]
+is integral and within $C=\frac12\sum_i\|v_i\|_2$ of $np$. For large $n$ every $z'+\sum_i t_i v_i$ with integers $|t_i|\le \rho n/(4C)$ lies in the relative ball of radius $\rho n$ about $np$. Independence gives distinct points. There are $\Omega_P(n^d)$ such choices. Finitely many smaller admissible $n$ can be absorbed in the constants.
+\end{proof}
+
+Taking $b=nb_0$ on this sequence, the input length is $\Theta(\log(n+2))$ because a positive-dimensional bounded nonnegative slice cannot have $b_0=0$. Lemma~\ref{entropy} now gives the lower bound $d\log_2 n-O_P(1)$. Theorem~\ref{main} gives matching order for bit time. Theorem~\ref{fair} gives an additive-constant match for randomness. The argument concerns a growing family and does not claim a positive lower bound of this size on every query.

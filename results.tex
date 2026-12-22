@@ -1,0 +1,159 @@
+\chapter{Introduction}
+
+An experiment records the numbers of observations in $m$ categories. A published summary gives the total count and a few linear combinations of the frequencies. How much freedom is left in the original histogram? One way to study that question is to generate histograms consistent with the summary and calculate a statistic on each of them. The choice of a probability law on histograms is part of the question.
+
+For an integer matrix $A$ with $m$ columns, write
+\[
+ \F_A(b)=\{x\in\N^m:Ax=b\}.
+\]
+We call this set the integer fiber at $b$. Our basic experiment assigns equal probability to each of its elements when the set is finite and nonempty. We study the cost of returning one complete vector of binary integers.
+
+\section{The sampling question in algebraic statistics}
+
+In a discrete exponential family the observation often reduces to a frequency vector $x$, and the sufficient statistic takes the form $Ax$. Fixing the statistic leaves precisely the fiber above. Diaconis and Sturmfels \cite{DS} used this representation to construct conditional sampling procedures for several statistical problems. In particular their discussion of the conditional volume test considers the distribution of a statistic when the table itself is uniform. Their ranking example fixes the first-order summary of rankings.
+
+A distinction about the unit of observation matters here. Suppose $N$ labelled observations are assigned to categories. There are
+\[
+ \frac{N!}{x_1!\cdots x_m!}
+\]
+ordered data sets with histogram $x$. Uniformity on the ordered data sets therefore puts a factorial weight on the histogram. Uniformity on the histograms gives each vector mass $1/|\F_A(b)|$.
+
+For instance, a two-by-two table with all margins equal to two has three possible values of its upper left cell. Uniform tables give probabilities $(1,1,1)/3$. Conditional independence sampling with fixed margins gives $(1,4,1)/6$. Even a single cell distinguishes these laws. The two laws coincide on binary fibers of fixed total because each factorial then equals one. Throughout this paper the target is uniform on the vectors that we specify. In particular a table sampler here should not be substituted for the conditional law in Fisher's exact test without checking the weights.
+
+\section{A fixed model with changing data}
+
+Consider histograms on $\{0,1,2,3,4\}$ for which the sample size, the sum and the sum of squares are recorded. The matrix is
+\[
+ A=\begin{pmatrix}
+ 1&1&1&1&1\\
+ 0&1&2&3&4\\
+ 0&1&4&9&16
+ \end{pmatrix}.
+\]
+The three recorded numbers can change independently, subject to feasibility. If all observations take the same value, the fiber can collapse to a single point. Other summaries admit many completions. The algorithm uses the same finite collection of coefficient matrices in both cases.
+
+For each fixed $A$ the input is a vector $b$ in signed binary representation. Write $L$ for its bit length including delimiters, with $L\ge1$. In the histogram example, on feasible inputs $L$ is of order $\log(N+2)$. A loop that takes one step for each observation can thus run for exponentially many steps in $L$.
+
+There are two sources of difficulty. First, a fixed system may produce feasible regions with very different shapes as the summary changes. Second, the integer lattice can miss a thin part of the real region entirely. The first affects the success rate of rejection. The second affects whether it is safe to start rejection at all.
+
+\section{The role of shape}
+
+A common approach to a full-dimensional family of dilates is to surround the region by a box and sample a point of the box. Positive limiting volume often suffices for a uniform bound on the expected number of trials. Changing the ratios in $b$ can invalidate that argument.
+
+Consider the three counts
+\[
+ x_1+x_2+x_3=N,\qquad x_1+x_2=s .
+\]
+If $s$ stays small as $N$ grows, a proposal for $x_1$ uniform on $[0,N]\cap\Z$ succeeds with probability $(s+1)/(N+1)$. The actual range ends at $s$. In higher dimensions even using each coordinate's actual range may fail. Two large coordinates may be nearly equal throughout the region. Sampling them independently discards almost all proposals.
+
+Our procedure uses small coordinate ranges first. Once enough coordinates have been chosen, all remaining ones are affine functions of the chosen values. The order of selection controls the scale of every term in every such function. This observation leads to an inner box and an outer box with comparable numbers of points after the congruence conditions have been handled.
+
+\section{Guide to the results}
+
+Chapter 3 states the guarantees with their quantifiers. Chapter 4 gives the full sampling procedure, including an example where equal probabilities for the branches give the wrong answer. Chapters 5 and 6 describe models and finite computations. Readers interested in the basic sampler can go from Chapter 4 to Chapters 8--12. The extension to formulas is in Chapter 13. The proof of the sharper bound on random bits is in Appendix A.
+
+\chapter{Related work}
+
+\section{Conditional laws and local moves}
+
+A Markov basis for $A$ supplies a finite list of integer moves connecting every nonempty fiber through nonnegative intermediate vectors. The fundamental theorem of Diaconis and Sturmfels \cite{DS} relates this property to generators of a toric ideal. The survey of Almendra-Hernández, De Loera and Petrović \cite{update} describes the development of the method and several problems concerning the size and structure of move sets.
+
+For a symmetric proposal and rejection at the boundary, the uniform law is stationary. The number of steps needed from a specified initial state is an additional question. Windisch \cite{Windisch} studies the limitations of a fixed move set under dilation. Our basic unit of work is the bit cost of obtaining a fresh independent output. There is no general conversion between a count of local transitions and this cost. Chapter 7 gives a simple example where counting transitions hides the cost of a global proposal.
+
+\section{Fixed dimension and fixed coefficients}
+
+Lenstra \cite{Lenstra} proved that integer programming with a fixed number of variables is polynomial-time solvable. The coefficient matrix and the number of constraints may change in that theorem. Here even the list of left-hand sides remains fixed. This allows all the possible rational reconstruction maps to be computed in advance. Their denominators, ranks and the sizes of the multipliers become constants.
+
+For a concrete comparison, change the histogram support from $\{0,\ldots,4\}$ to five arbitrary binary integers supplied with the summary. The dimension stays five. The denominators of a reconstruction from three pivot columns may now grow with the input. Our complexity bound cannot be applied uniformly across this family by treating those denominators as constants.
+
+\section{Counting and sampling integer points}
+
+Barvinok \cite{Barvinok} gave a polynomial-time algorithm for counting lattice points in polytopes of fixed dimension. Counting also permits exact generation. For example, bisect an integer coordinate interval and count the completions in each part. The ratio of the two counts determines how to split the probability mass. Pak \cite{Pak} studies exact uniform sampling with a counting oracle and gives a more efficient reduction using the structure of Barvinok's method.
+
+These results cover polytopes of much greater input generality. A bound on the number of oracle calls does not specify the cost of each call in bits. Our comparison concerns the total cost after fixing the constraint matrix, including the computation that depends on this particular right-hand side. We make no claim about a lower bound for algorithms based on counting.
+
+\section{Presburger sets and encoded words}
+
+Integer points in fixed systems of inequalities are examples of Presburger sets. Quantifier elimination and semilinear descriptions are classical \cite{GS}. Woods \cite{Woods} relates their counting functions to piecewise quasi-polynomials and rational generating functions. A finite description of a counting function is a useful starting point. Evaluating a polynomial at a binary parameter, choosing an exact rank, and inverting cumulative counts are distinct computational operations.
+
+Binary encodings give a second comparison. Bernardi and Giménez \cite{BG} give an expected linear bit algorithm for uniform words of prescribed length in a fixed regular language. Encoding $(x,b)$ together as a word makes the relation $Ax=b$ accessible to a finite automaton. In our experiment the bits on the $b$ tracks are prescribed at each position. Sampling a word given only its length allows those tracks to vary. Conditioning on an entire prescribed track by rejection can be expensive. For the language of pairs $(u,u)$ of binary words of length $k$, the chance of matching a specified second word is $2^{-k}$, even though the conditional sampling problem is trivial. This example explains why a direct appeal to a length-only theorem would require another argument.
+
+\section{Two-way tables}
+
+Arman, Gao and Wormald \cite{AGW} give an expected linear-time sampler in a sparse regime, with the total of the margins as size parameter. The result of OpenAI \cite{OpenAI} permits both dimensions of a two-way table to vary and gives expected polynomial bit complexity for arbitrary margins. In our setting the dimensions are fixed and the totals can be very large. The resulting constants may grow rapidly as the dimensions change.
+
+\tab{\begin{tabular}{@{}p{.24\linewidth}p{.31\linewidth}p{.34\linewidth}@{}}
+\toprule
+Work & What may vary & Resource or output\\ \midrule
+Barvinok & Polytope in fixed dimension & Polynomial bit time for counting\\
+Pak & Polytope and oracle input & Exact sampling via counting calls\\
+Arman et al. & Sparse table sizes & Expected linear time in the total\\
+OpenAI & Both table sizes and margins & Expected polynomial bit time\\
+This paper & Right-hand sides of fixed constraints & Expected linear bit time\\
+\bottomrule\end{tabular}}{The size parameters differ across rows. The counting result supplies one route to sampling.}
+
+\section{Fair bits}
+
+For a finite distribution of entropy $H$ the expected number of independent fair bits needed for exact generation is at least $H$. The decision-tree theory of Knuth and Yao \cite{KY} also gives a general upper bound within two bits of entropy when a distribution is available in a suitable representation. Lumbroso \cite{Lumbroso} studies efficient generation on an integer interval. In a fiber problem even the cardinality of the output alphabet is implicit. Our additive constant is allowed to depend on the fixed system. The interest of the bound is its compatibility with the bit cost of constructing the distribution from the input.
+
+\chapter{Main results}
+
+\section{Model of computation}
+
+All integers in the input and output use ordinary signed or unsigned binary notation, without redundant leading zeroes. For tuples we use a fixed unambiguous encoding of length comparable to the sum of the component lengths. For a vector $b$ of fixed length we may take
+\[
+ L=1+\sum_i\bigl(1+\lceil\log_2(1+|b_i|)\rceil\bigr).
+\]
+Costs include reading the input, forming the data for the trial, generating fair independent bits, checking proposals, and writing the vector. We count bit operations on binary strings. A constant number of linear scans of $O(L)$ bits costs $O(L)$. No instruction draws a uniform integer of arbitrary size at unit cost.
+
+Finite preprocessing may depend on the entire fixed matrix, or the entire formula in the logical version. This preprocessing is effective. Its cost is independent of the right-hand side. All subsequent input-dependent preparation is charged. Constants in the bounds below have no uniformity in the fixed structure unless stated separately.
+
+\section{Integer fibers}
+
+\begin{theorem}[Fixed integer matrix]\label{main}
+For each fixed integer matrix $A$ there is an algorithm that classifies $\F_A(b)$ as empty, finite nonempty, or infinite in deterministic $O_A(L)$ bit time. In the finite nonempty case it returns an exactly uniform member in expected $O_A(L)$ bit time, including classification. It terminates almost surely.
+\end{theorem}
+
+Exact uniformity means that each feasible vector has probability precisely $1/|\F_A(b)|$. A point fiber requires no random bits once recognized. On an infinite fiber the classification is the entire output. A countably infinite set cannot carry an equal positive probability at every point.
+
+If a total $N$ is included among the equations, each coordinate lies between zero and $N$ on feasible inputs and every right-hand side is bounded in absolute value by a fixed multiple of $N$. Hence $L=O_A(\log(N+2))$. This specialization makes no lower-bound assumption on individual coordinates, cell totals, or ratios.
+
+\section{Inequalities and formulas}
+
+\begin{theorem}[Fixed linear constraints]\label{ineq}
+Fix integer matrices $A,H$ with the same number of columns. On input $b,h$, the set
+\[
+ \{x\in\Z^m:Ax=b,\ Hx\le h\}
+\]
+admits the classification and sampling guarantees of Theorem~\ref{main}, with constants depending on $A,H$.
+\end{theorem}
+
+The output coordinates may have either sign. In particular variable lower and upper bounds on fixed linear functions are allowed. The value of a bound may be encoded using as many bits as the rest of the input.
+
+\begin{theorem}[Fixed Presburger formula]\label{pres}
+Let $\varphi(x;t)$ be a fixed formula over the integers with addition, order, integer constants and quantifiers. On input the integer parameter tuple $t$, put $F_t=\{x:\varphi(x;t)\}$. Classification takes deterministic $O_\varphi(L)$ bit time. For finite nonempty $F_t$ an exactly uniform member can be generated in expected $O_\varphi(L)$ bit time.
+\end{theorem}
+
+For example the formula may require a completion by auxiliary counts, with several possible completions for the same $x$. The theorem counts each admissible output once in the probability law. Multiplying a variable by a variable parameter and taking a residue modulo a variable parameter are outside the stated syntax.
+
+\section{Randomness and repeated draws}
+
+\begin{theorem}[Fair-bit refinement]\label{fair}
+In Theorems~\ref{main}--\ref{pres}, on a finite nonempty set $F$ the expected number of independent fair bits can be bounded by
+\[
+ \log_2 |F|+O(1)
+\]
+while retaining expected linear bit time. The additive constant depends only on the fixed structure.
+\end{theorem}
+
+The sampler of Chapter 4 has a simple version which reads an entire candidate at once. The refinement uses partial candidates, certifying both success and failure. Appendix A proves Theorem~\ref{fair} separately so the rest of the paper can be read without it.
+
+\begin{corollary}\label{many}
+For $k\ge1$, after a single deterministic preparation, $k$ independent outputs have total expected bit cost $O((k+1)L)$ and use at most $k\log_2|F|+O(k)$ fair bits in expectation.
+\end{corollary}
+
+\section{Optimality and its scope}
+
+For an integral dilation parameter $N$, a positive-dimensional rational polytope often has on the order of $N^d$ lattice points along admissible dilations. Chapter 15 gives a precise version. In these families the sampler uses $d\log_2 N+O(1)$ bits of randomness and its expected bit time is order-optimal. Some other families have one feasible point for every parameter. No positive randomness lower bound in terms of input length alone holds on all instances.
+
+An outcome of probability $1/3$ cannot be represented by a bounded-depth fair-bit tree. This is why our time bounds for exact generation are expectations.

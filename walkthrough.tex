@@ -1,0 +1,75 @@
+\section{A complete query with a congruence}
+
+Here is a computation in which the coordinate order, a split, the residue test and the field lengths all affect the result. Use four nonnegative integer variables and take
+\[
+ 2x+3y+5z=1025,\qquad z+w=2 .
+\]
+We keep the original order $x,y,z,w$ for ties. To keep the tree short we use the constants of the current recovery map at each node. This is safe because the inner-box and residue tests are local to a node, and the set of maps is finite. Appendix D develops this convention further.
+
+\subsection*{First pass through the real region}
+
+The maxima of $z$ and $w$ are both two. To maximize $x$ we may set $y=z=0$, giving $1025/2$. To maximize $y$ we set $x=z=0$, giving $1025/3$. Thus the first two coordinates considered by the scan are $z$ and $w$. Selecting $z$ makes $w$ dependent. The next coordinate is $y$. With the two selected coordinates the other two become
+\[
+ w=2-z,\qquad x=(1025-3y-5z)/2 .
+\]
+The absolute row sums of the recovery coefficients are bounded by four, and the denominator two works for this node. Hence one may use $\delta=1/32$ and $K=64$. Since $M_z=2$, there are three children. None of them needs to store a list of possible $y$ values.
+
+\subsection*{Preparing the children}
+
+In child $i$ put $z=i$ and $b_i=1025-5i$. Now $w=2-i$ is constant. The only free coordinate chosen is $y$, since $b_i/3$ is smaller than $b_i/2$. The coefficient bound two and denominator two give $K=32$. Every new maximum of the selected coordinate exceeds this threshold. The residue condition is
+\[
+ y\equiv b_i\pmod 2 .
+\]
+The numerator of $x$ decreases as $y$ increases, and nonnegativity of $x$ is equivalent to $y\le\lfloor b_i/3\rfloor$. In particular every $y$ with the right residue in this interval works.
+
+\tab{\begin{tabular}{@{}ccccc@{}}
+\toprule
+$i$ & $b_i$ & $\lfloor b_i/3\rfloor$ & Parity of $y$ & Solutions\\\midrule
+0 & 1025 & 341 & odd & 171\\
+1 & 1020 & 340 & even & 171\\
+2 & 1015 & 338 & odd & 169\\
+\bottomrule
+\end{tabular}}{The three leaves have a total of 511 outputs. The counts in the last column are for checking the example.}
+
+\subsection*{A trial with the basic code}
+
+The list has three entries, so we use a two-bit header. Each interval for $y$ requires nine bits. There is no zero padding beyond the header in this example. A complete trial can be written as
+\[
+ \underbrace{10}_{i=2}\ \underbrace{100000001}_{y=257}.
+\]
+The value is odd as required. The output is
+\[
+ (x,y,z,w)=(122,257,2,0)
+\]
+because $2\cdot122+3\cdot257+5\cdot2=1025$. Changing just the last bit gives an even $y$ and a noninteger $x$. That word fails. Changing the header to $11$ selects no child and also fails.
+
+All $2^{11}$ words are equiprobable. Of these, 511 succeed. This gives a mean of $2048/511$ trials. It is possible to compute this number for the example because the three leaf counts are simple. The general algorithm can run without this information.
+
+\subsection*{A trial after residue splitting}
+
+Instead assign $y=2u+1$ to children zero and two, and $y=2u$ to child one. The three upper bounds on $u$ are $170,170,168$. Each fits in eight bits. With the same two-bit header there are $2^{10}$ words, and the same 511 outputs have unique successful words. The trial above can now be written as $10\,10000000$, giving $u=128$.
+
+For child two, the first two bits $10$ of $u$ put it in $[128,191]$. The value 168 lies inside, so the test is unresolved. The third bit zero reduces the interval to $[128,159]$. Every completion is valid. The five remaining bits are drawn together to specify the particular output. In contrast a prefix $11$ puts $u$ in $[192,255]$, so the procedure may reject before spending the last six bits.
+
+\fig{\begin{tikzpicture}[x=.033cm,y=.78cm]
+\fill[sea!16] (0,0) rectangle (169,.52);
+\fill[rust!14] (169,0) rectangle (256,.52);
+\draw (0,0) rectangle (256,.52);
+\draw[densely dashed] (169,-.25)--(169,2.6);
+\draw[navy,very thick] (128,1.25)--(192,1.25);
+\draw[sea,very thick] (128,2.2)--(160,2.2);
+\draw[rust,very thick] (192,2.2)--(256,2.2);
+\node[left] at (122,1.25){$10$};
+\node[left,sea] at (122,2.2){$100$};
+\node[above,rust] at (224,2.2){$11$};
+\node[below] at (0,0){0};
+\node[below] at (169,-.17){169};
+\node[below] at (256,0){256};
+\end{tikzpicture}}{Half-open intervals for the recoded third child. The first excluded value is 169. A prefix ending at 160 is fully admissible.}
+
+The same prefix test applies to a collection of coupled inequalities. For example, on the three-bit square in Figure 4.3 a full proposal costs six bits. The first round decides 32 of the 64 full words. Of these, 16 pass and need their suffix to specify the output, while 16 fail and lose only the two bits read. The next round decides 16 more words, equally split between success and failure. The remaining 16 are decided at the last round, with 12 successes. There are 36 accepted words in total. The expected number of bits per output decreases from $384/36$ to
+\[
+ \frac{36\cdot6+16\cdot2+8\cdot4+4\cdot6}{36}
+ =\frac{304}{36}.
+\]
+This calculation charges all the bits of the successful word. It charges only the inspected part of each failed word. Appendix A proves that the latter costs a bounded number of bits on average even as the field lengths tend to infinity.

@@ -1,0 +1,195 @@
+\chapter{The sampling algorithm}\label{alg}
+
+This chapter follows the computation for a bounded nonempty real region
+\[
+ P=\{x\in\R^m:Ex=h,\ x\ge0\}.
+\]
+The real region can have no integer points. The preparation procedure determines whether this happens. Chapter~\ref{extend} supplies the preliminary steps for more general inputs.
+
+We distinguish three tasks. First we build a list of boxes in coordinate spaces that can vary from one entry to the next. Second we assign binary strings to their points so that every feasible output has exactly one string. Third we sample a string and test it. Only the third task is repeated when a proposal fails.
+
+\section{What to store before the first query}
+
+The fixed matrix determines a finite list of linear algebra problems. During preparation for a particular right-hand side we may append equations $x_j=t_j$. For every subset of indices the left-hand sides of these equations are known in advance. Appending them in different orders produces equivalent systems. Use one canonical order for the stored matrices.
+
+For each such system the following information suffices.
+\begin{enumerate}
+\item A list of square invertible subsystems obtained by making some coordinates zero and choosing independent equations. Store their inverse matrices and the tests for the remaining equations.
+\item For every basis of coordinate functions on the homogeneous solution space, the affine map recovering the full vector from the basis coordinates and the right-hand side.
+\item The dependence tests for subsets of coordinate functions, a common denominator $D$, and a bound $C$ on the absolute row sums of the free-coordinate part of every recovery map. Choose $D,C$ to be positive integers, with $C\ge1$.
+\end{enumerate}
+Storing the entire list is convenient for describing the cost. An implementation may compute a map only on its first use. Since there are finitely many of them, either convention gives the same asymptotic bound for fixed $E$.
+
+\section{Getting the scales right}
+
+Given $h$, evaluate the stored vertex candidates, discard those violating an equality or nonnegativity, and record
+\[
+ M_i=\max_{x\in P}x_i.
+\]
+Keep rational values until an integer endpoint is required. For example $M_i=7/3$ is evidence that $x_i$ cannot exceed two in an integer solution. Replacing $M_i$ by two in the real equations would change the polytope and hence the geometric argument.
+
+The first illustrative region has three nonnegative entries subject to
+\[
+ x_1+x_2=N,\qquad x_2+x_3=s,\qquad 0<s<N .
+\]
+The maximum of $x_1$ is $N$ and the maxima of the other coordinates are $s$. Choosing $x_1$ from zero to its maximum loses a factor $(N+1)/(s+1)$ in the expected number of attempts. Choosing $x_2$ instead gives $x_1=N-x_2$ and $x_3=s-x_2$. Every value from zero to $s$ works.
+
+The effect persists even with two truly free coordinates. Let
+\[
+ x_1+x_2+x_3=N,\qquad x_3+x_4=s.
+\]
+The projection to $(x_1,x_2)$ is a diagonal strip. Using $(x_3,x_1)$ turns the strip into a region with a large rectangular core. The change amounts to a choice of which variables to solve for.
+
+\fig{\begin{tikzpicture}[scale=.83]
+\foreach \a in {0,5.1}{
+\begin{scope}[xshift=\a cm]
+\draw[->](-.18,0)--(4.4,0);
+\draw[->](0,-.18)--(0,4.32);
+\end{scope}}
+\draw[sea,dashed] (0,0) rectangle (4,4);
+\filldraw[fill=sea!20,draw=sea,thick] (0,3)--(3,0)--(4,0)--(0,4)--cycle;
+\foreach \i in {0,...,4}{\foreach \j in {0,...,4}{
+\pgfmathtruncatemacro{\n}{\i+\j}
+\ifnum\n>2\ifnum\n<5\fill[navy](\i,\j) circle(2pt);\fi\fi}}
+\node[below] at (2,-.2){$x_1$};
+\node[left] at (0,2){$x_2$};
+\begin{scope}[xshift=5.1cm]
+\draw[sea,dashed] (0,0) rectangle (4,1);
+\filldraw[fill=sea!20,draw=sea,thick] (0,0)--(4,0)--(3,1)--(0,1)--cycle;
+\foreach \i in {0,...,4}\fill[navy](\i,0) circle(2pt);
+\foreach \i in {0,...,3}\fill[navy](\i,1) circle(2pt);
+\node[below] at (2,-.2){$x_1$};
+\node[left] at (0,2){$x_3$};
+\node[navy] at (2.2,3.2){$N=4,\ s=1$};
+\node[rust] at (2.2,2.3){$9/10$};
+\end{scope}
+\node[rust] at (1,1){$9/25$};
+\end{tikzpicture}}{Two descriptions of the same nine solutions. The dashed rectangles show the candidate ranges before binary rounding. The axes have the same scale.}
+
+\section{How to choose the free coordinates}
+
+A coordinate is useful only if its value can vary independently of the coordinates already selected. To test this, pick any basis matrix $B$ for the real kernel of the current equations. The rows of $B$ are the coordinate functions restricted to that kernel. Keeping a coordinate exactly when its row increases rank gives a set of independent variables. The kernel need not come with an integer basis.
+
+\begin{steps}{Procedure 1. Select coordinates}
+\item Evaluate the vertex list for the current equations. Return an empty node if every candidate fails.
+\item Compute all maxima $M_i$ and order the indices by increasing $M_i$, breaking ties by index.
+\item Start with an empty list $S$. For each index in order, append it if its row increases the rank of $B_S$.
+\item Look up the recovery map for the chosen list. Return $S$, its maxima, and the map.
+\end{steps}
+
+In the strip example take $0<s<N$ and use $x_1,x_3$ as an initial parametrization. The four rows of $B$ can be written
+\[
+ (1,0),\quad (-1,-1),\quad(0,1),\quad(0,-1).
+\]
+The scan considers indices $3,4,1,2$. Index 3 supplies one direction. Index 4 repeats that direction and is skipped. Index 1 supplies the second direction. Index 2 is already determined. The selected variables $u=x_3$ and $v=x_1$ give the reconstruction
+\[
+ (x_1,x_2,x_3,x_4)=(v,N-u-v,u,s-u).
+\]
+For each proposal it suffices to check $u+v\le N$ once the ranges are enforced. In particular the large variable $v$ does not enter the formula for the small variable $x_4$.
+
+\section{Thin directions and leaves}
+
+The constants used in the basic construction are
+\[
+ \delta=\frac1{2mC},\qquad K=\left\lceil D/\delta\right\rceil ,
+\]
+where we assume $m\ge1$. A system without coordinates is a single consistency test. At each node repeat Procedure 1 using all the equalities accumulated so far. A node with no free coordinates needs only one test on its unique candidate.
+
+If a chosen coordinate has maximum less than $K$, fix its value in turn to each integer in its range. A resulting node can acquire new small coordinates. Recompute the maxima, even when several of the old bounds are still valid. The index chosen at a later stage may differ from the old ordering.
+
+\fig{\begin{tikzpicture}[every node/.style={font=\small}, edge/.style={draw=sea,thick}]
+\node[draw=navy,rounded corners,inner sep=5pt] (p) at (0,0) {$x_1+x_2+2x_3=5,\quad x_3+x_4=2$};
+\foreach \j/\a/\b in {0/-3/5,1/0/3,2/3/1}{
+\node[draw=sea,rounded corners] (u\j) at (\a,-1.45){$x_3=\j$};
+\draw[edge] (p.south)--(u\j.north);
+\node at (\a,-2.15){$x_1+x_2=\b$};
+\pgfmathtruncatemacro{\l}{\b+1}
+\node[below,text=rust] at (\a,-2.4){$\l$ points};}
+\end{tikzpicture}}{One split of a small fiber. Each branch has an interval of possible first coordinates. We can stop at these intervals using a direct interval test.}
+
+The figure gives an opportunity to check the output law by hand. The three branches have sizes six, four and two. If a branch were chosen with probability $1/3$ and a uniform point drawn within it, each point in the small branch would be three times as likely as each point in the large branch. The next procedures avoid this bias.
+
+\begin{steps}{Procedure 2. Prepare a node}
+\item Apply Procedure 1. Discard an empty node.
+\item If $S$ is empty, retain a singleton exactly when the unique feasible real point is integral. Return.
+\item If some $j\in S$ has $M_j<K$, choose the first such $j$. For each $t=0,\ldots,\lfloor M_j\rfloor$, call this procedure with $x_j=t$ appended. Return the combined list.
+\item Test the residues of the recovery map as described below. If none is admissible, discard the node.
+\item Otherwise retain the ranges $0\le y_j\le\lfloor M_j\rfloor$ for $j\in S$ and the affine recovery map.
+\end{steps}
+
+The code can stop earlier when it recognizes an interval or another elementary family with a known valid proposal. In the figure the three intervals are exactly such leaves. The general stopping rule based on $K$ is a conservative sufficient test. Implementing it literally can make small examples unnecessarily expensive.
+
+\section{Testing integrality before starting a trial}
+
+Write the reconstruction in the form
+\[
+ x=(g+Gy)/D
+\]
+with integer $g,G$. The vector $g$ depends on the right-hand side. The list of possible matrices $G$ is fixed. For each $r\in\{0,\ldots,D-1\}^{|S|}$ test
+\[
+ g+Gr\equiv0\pmod D
+\]
+componentwise. If a solution exists, all points of $r+D\Z^{|S|}$ reconstruct to integers. They can still fail nonnegativity.
+
+For instance, let $2x_1+3x_2=b$ and choose $y=x_2$. Then $x_1=(b-3y)/2$. For $b=17$ only odd $y$ are valid. The possible $y$ are $1,3,5$. The corresponding values of $x_1$ are $7,4,1$. The simple sampler may propose every $y$ from zero to five and reject even values. The random-bit refinement proposes $y=1+2z$ and codes $z$ instead.
+
+A congruence test alone need not certify feasibility. With $b=1$ the residue is still odd but the only candidate in $[0,\lfloor b/3\rfloor]$ is zero. The small-coordinate rule prevents this error. Chapter 10 proves why a successful residue test suffices once all chosen coordinates are large.
+
+\section{Coding all leaves with words of one length}
+
+Suppose there are $s$ retained leaves. For coordinate $j$ of leaf $i$ let $w_{ij}$ be its positive integer range size. Define
+\[
+ k_{ij}=\lceil\log_2 w_{ij}\rceil,\qquad
+ e_i=\sum_j k_{ij},\qquad e=\max_i e_i .
+\]
+An interval of size one contributes zero bits. The empty sum for a singleton is zero. Put $h_0=\lceil\log_2 s\rceil$. A trial uses $h_0$ header bits followed by $e$ payload bits. We index leaves from zero. Within leaf $i$, the first $e-e_i$ payload bits must be zero. The remaining bits specify coordinates. The padding test gives a smaller leaf fewer ways to pass.
+
+\tab{\begin{tabular}{@{}ccccc@{}}
+\toprule
+Header & Size & Required prefix & Allowed suffix & Valid words\\\midrule
+00 & 6 & empty & 000 through 101 & 6\\
+01 & 4 & 0 & 00 through 11 & 4\\
+10 & 2 & 00 & 0 or 1 & 2\\
+11 & --- & --- & --- & 0\\
+\bottomrule\end{tabular}}{Coding the three intervals in Figure 4.2. The length is five bits. Each of the twelve feasible points has one of the 32 words.}
+
+For example the word $01\,011$ selects $x_3=1$, passes the padding check and sets $x_1=3$. It yields the point $(3,0,1,1)$. The word $01\,111$ fails at the padding bit. The word $00\,110$ passes the header but selects six, outside the first interval. For this example the probability of accepting a trial is $12/32$. The probability that an accepted output belongs to the first branch is $6/12$.
+
+\begin{steps}{Procedure 3. Draw from a prepared list}
+\item If the list is empty, report emptiness. Otherwise compute $h_0,e$ and all field lengths once.
+\item Read a uniform header. Restart at this step for an unused header.
+\item Read the $e$ payload bits. Restart at Step 2 if any required padding bit is one.
+\item Decode each coordinate field. Restart if a field exceeds the original upper endpoint.
+\item Reconstruct the full vector. Restart on a failed integrality or sign test.
+\item Return the reconstructed vector, including all coordinates fixed by branching.
+\end{steps}
+
+After a restart the procedure returns to the header. Repeating a failed payload inside the selected leaf until a successful payload appears would change the branch probabilities.
+
+\section{The optional prefix test}
+
+A second implementation uses the same idea of a common word length with two modifications. First split each leaf into residue classes and recode the integer coordinates within each class. Integrality is now automatic. Next read one high bit of every unfinished coordinate in a round. The remaining completions form a rectangular box. For any linear inequality its smallest and largest values on that box can be computed from its endpoints.
+
+\fig{\begin{tikzpicture}[scale=.72]
+\foreach \i in {0,...,7}{\foreach \j in {0,...,7}{
+\pgfmathtruncatemacro{\n}{\i+\j}
+\ifnum\n<8\fill[sea](\i,\j) circle(2pt);\else\fill[rust](\i,\j) circle(1.65pt);\fi}}
+\draw[very thick,navy](-.35,7.35)--(7.35,-.35);
+\draw[sea,very thick](-.32,-.32) rectangle (3.32,3.32);
+\draw[rust,very thick](3.68,3.68) rectangle (7.32,7.32);
+\draw[navy,dashed](-.32,3.68) rectangle (3.32,7.32);
+\node[anchor=west,sea] at (8,1){accept all};
+\node[anchor=west,rust] at (8,6.5){reject all};
+\node[anchor=west,navy] at (8,4){refine};
+\end{tikzpicture}}{Testing $u+v\le7$ on two three-bit fields. After one round the lower left square passes and the upper right fails. Each of the two other squares contains both outcomes.}
+
+If the minimum already violates an inequality, restart immediately. If every maximum satisfies its inequality, fill in all remaining bits at once and return the decoded point. Otherwise perform another round. A successful trial still needs every bit to identify the point. Once all completions are known to work, it needs no further feasibility comparisons.
+
+For example, two leading zeroes in Figure 4.3 put both coordinates between zero and three. Their sum is at most six, so four more bits can be read together. Two leading ones put the sum at least at eight, so no further bits of that trial are needed. The distinction between drawing the remaining bits and testing them one at a time is essential for the expected time estimate.
+
+\input{walkthrough}
+\section{Implementation choices}
+
+Keep the fixed matrix data separate from each prepared query. For a new $h$ recompute the maxima, the list of leaves, all input-dependent residues and the binary field lengths. Reuse this list for independent draws at the same $h$. No table of past outputs is needed.
+
+For a singleton the zero-length code can be returned immediately. If there are several singleton leaves, draw a header and reject unused labels. If a dimension disappears only for one branch, the procedure still works because the field lengths belong to individual leaves. A common number of free coordinates across the leaves is unnecessary.

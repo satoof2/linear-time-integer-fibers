@@ -1,0 +1,58 @@
+\documentclass[12pt,oneside,openany]{book}
+\usepackage[paperwidth=6.5in,paperheight=9.5in,inner=.79in,outer=.79in,top=.91in,bottom=.89in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,array,tikz,fancyhdr}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{rust}{HTML}{AD4825}
+\definecolor{navy}{HTML}{15334B}
+\usepackage[colorlinks,allcolors=sea,hypertexnames=false,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={Ayu Tukimiya},pdftitle={Linear-Time Exact Uniform Sampling on Integer Fibers}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}\nouppercase{\leftmark}}\fancyhead[R]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+\setlength{\emergencystretch}{2em}
+\linespread{1.16}
+\setcounter{tocdepth}{0}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb Z_{\ge0}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\fig}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering #1\par\smallskip\raggedright\small\color{navy}\refstepcounter{figure}\textbf{Figure \thefigure.} #2\end{minipage}\par\medskip}
+\newcommand{\tab}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\small\renewcommand{\arraystretch}{1.17}#1\par\smallskip\raggedright\refstepcounter{table}\textbf{Table \thetable.} #2\end{minipage}\par\medskip}
+\newenvironment{steps}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\hrule\medskip{\bfseries\color{sea}#1}\small\begin{enumerate}\setlength{\itemsep}{3pt}}{\end{enumerate}\hrule\end{minipage}\par\medskip}
+\makeatletter
+\newcommand{\partline}{}
+\newcommand{\division}[2]{\clearpage\refstepcounter{part}\phantomsection
+\addcontentsline{toc}{part}{Part #1. #2}\gdef\partline{{\color{sea}\large\bfseries Part #1\quad #2\par}\medskip\hrule\vspace{16pt}\global\let\partline\relax}}
+\renewcommand{\@makechapterhead}[1]{{\parindent0pt\raggedright\partline
+{\color{sea}\bfseries\@chapapp\ \thechapter\par}\medskip
+{\huge\bfseries\color{navy}#1\par}\vspace{18pt}}}
+\renewcommand*\l@part[2]{\par\vskip3pt{\noindent\color{sea}\bfseries #1\par}\nobreak}
+\makeatother
+\begin{document}
+\raggedbottom
+\thispagestyle{empty}
+{\raggedright\color{navy}\huge\bfseries Linear-Time Exact Uniform\\Sampling on Integer Fibers\par}
+\medskip\noindent{\large Ayu Tukimiya}\par\bigskip
+{\small\noindent\textbf{Abstract.}
+For a fixed integer matrix $A$ we give an exact uniform sampler for the finite nonempty fibers $\{x\in\N^m:Ax=b\}$. After finite preprocessing of $A$, the expected bit cost, including preparation for the particular right-hand side, is linear in the binary length of $b$. We choose free coordinates in order of increasing feasible maxima and split off bounded ranges. This gives boxes of uniformly positive acceptance probability even when the fiber degenerates. A two-sided test of binary prefixes reduces the expected number of fair bits to the entropy plus a constant depending on $A$. We extend the construction to fixed Presburger formulas and give a simpler sampler for totally unimodular systems.\par}
+\par\medskip\noindent{\large\bfseries Contents}\par\smallskip
+\begingroup\makeatletter\footnotesize\linespread{.94}\selectfont
+\renewcommand*\l@chapter{\@dottedtocline{0}{0pt}{1.9em}}
+\@starttoc{toc}\makeatother\endgroup
+\division{I}{Results and applications}
+\input{results}
+\input{algorithm}
+\input{applications}
+\division{II}{Proofs}
+\input{geometry}
+\input{sampling}
+\input{extensions}
+\appendix
+\input{appendices}
+\input{references}
+\end{document}

@@ -1,0 +1,87 @@
+[
+  {
+    "q": 0,
+    "N": 0,
+    "count": 1,
+    "histogram": [
+      20000
+    ],
+    "trials": 20000,
+    "acceptance_exact": 1.0,
+    "ordered_array_weights": [
+      1
+    ]
+  },
+  {
+    "q": 1,
+    "N": 4,
+    "count": 2,
+    "histogram": [
+      10019,
+      9981
+    ],
+    "trials": 20000,
+    "acceptance_exact": 1.0,
+    "ordered_array_weights": [
+      24,
+      24
+    ]
+  },
+  {
+    "q": 2,
+    "N": 8,
+    "count": 3,
+    "histogram": [
+      6725,
+      6721,
+      6554
+    ],
+    "trials": 26670,
+    "acceptance_exact": 0.75,
+    "ordered_array_weights": [
+      2520,
+      40320,
+      2520
+    ]
+  },
+  {
+    "q": 3,
+    "N": 12,
+    "count": 4,
+    "histogram": [
+      5030,
+      5043,
+      4982,
+      4945
+    ],
+    "trials": 20000,
+    "acceptance_exact": 1.0,
+    "ordered_array_weights": [
+      369600,
+      29937600,
+      29937600,
+      369600
+    ]
+  },
+  {
+    "q": 4,
+    "N": 16,
+    "count": 5,
+    "histogram": [
+      3984,
+      3974,
+      4042,
+      4062,
+      3938
+    ],
+    "trials": 32020,
+    "acceptance_exact": 0.625,
+    "ordered_array_weights": [
+      63063000,
+      16144128000,
+      81729648000,
+      16144128000,
+      63063000
+    ]
+  }
+]

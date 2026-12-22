@@ -1,0 +1,241 @@
+\chapter{Fair bits and two-sided tests}\label{prefix}
+
+We prove Theorem~\ref{fair}. The main issue is that redrawing a whole rejected word may cost a constant fraction of the output entropy. We want the expected loss on rejections to be bounded even for arbitrarily long words. At the same time, inspecting an accepted word after every bit using full-length arithmetic could take quadratic time. The following construction treats both outcomes symmetrically until the decision is known.
+
+\section{Why the residue must be handled first}
+
+Consider the fiber
+\[
+ 2x_1=3x_2,\qquad x_1+x_2+x_3=N,\qquad
+ N=5\cdot 2^{k-1}-1,\quad k\ge2 .
+\]
+The integer points are $(3z,2z,N-5z)$, where $0\le z<2^{k-1}$. The real maximum of $x_2$ is $2N/5$, whose floor is $2^k-1$. Thus proposing $x_2$ by a $k$-bit word is natural. It is admissible exactly when even. No proper most-significant-bit prefix distinguishes an odd word from its even neighbor. Reading the full field on every trial costs $2k$ bits in expectation, although the entropy is $k-1$ bits.
+
+Instead specify the parity first by the map $x_2=2z$. Drawing the $k-1$ bits of $z$ is sufficient. This example explains the first step below. When only linear inequalities remain, a prefix that never settles until the last bit is a low-probability event under the proposal.
+
+\section{Normalizing the code}
+
+Start with the list from Proposition~\ref{box}. In each box split the free variables according to the admissible residues of Lemma~\ref{res}. For one such residue write
+\[
+ y=r+Dz,\qquad
+ 0\le z_j\le\left\lfloor\frac{w_j-1-r_j}{D}\right\rfloor .
+\]
+Drop an interval product with a negative upper bound. In this step it is harmless to retain a nonempty rectangle with no valid completions, because the entire original list is already known to produce at least one output. Finitely many new boxes replace each old one. Every new rectangle contains at most as many tuples as the old box and each old valid tuple is in exactly one new rectangle. The new reconstruction is integral everywhere on the integer domain.
+
+Apply the header construction of Lemma~\ref{pad} to this list. The maximum size bound remains valid and the number of boxes has increased by a fixed factor at most. In particular there is a constant $C_1$ depending only on the fixed data such that
+\[
+ q\le\log_2|F|+C_1,\qquad p=|F|2^{-q}\ge 2^{-C_1}.
+\]
+This holds even if some headers can never result in success.
+
+After the header and required zeroes, each coordinate $W_j$ is a $k_j$-bit field. All remaining tests, including those for exceeding the unpadded ranges, have the form
+\[
+ a\cdot W\le b .
+\]
+There is a bounded number of tests, and each coefficient row $a$ is integral and from a finite list. The thresholds $b$ are query dependent with $O(L)$ bits. These properties also hold after applying the transformations of Chapter~\ref{extend}: keep the validity tests on the underlying standard-form variables, and perform the final affine output conversion only on success.
+
+\section{The two decisions}
+
+We may imagine a full random word waiting to be read. Reveal the header and check the padding one bit at a time, abandoning the word at the first forbidden one. If the fields are reached, their contents are still independent uniform integers on the padded intervals.
+
+Read in rounds. After round $r$ the first $\min(r,k_j)$ bits of each field have been read. If their integer value is $v_j$, put $l_j=(k_j-r)_+$ and let
+\[
+ L_j=v_j2^{l_j},\qquad U_j=(v_j+1)2^{l_j}-1 .
+\]
+The interval $[L_j,U_j]$ contains exactly the integer completions of that field. At round zero use $v_j=0$. For a row $a$ set
+\[
+ m_a=\sum_{a_j>0}a_jL_j+\sum_{a_j<0}a_jU_j,\qquad
+ M_a=\sum_{a_j>0}a_jU_j+\sum_{a_j<0}a_jL_j .
+\]
+These are the exact extrema over the product of completion intervals.
+
+\begin{steps}{Procedure 4. Refine a prefix}
+\item Read the header. Reject an unused header. Read prescribed padding until it ends or the first one causes rejection.
+\item Initialize the intervals and set $r=0$. Evaluate the row extrema.
+\item If some $m_a>b$, reject this trial.
+\item If all $M_a\le b$, fill every remaining field with fresh fair bits and decode immediately. Perform no more row tests.
+\item Otherwise read one bit of each unfinished field, increment $r$, recompute the extrema and return to Step 3.
+\end{steps}
+
+Once all coordinates have been read, each pair of extrema agrees, so one of the two decisions must apply. There may be no common feasible completion even when each inequality separately has a feasible completion. The procedure may continue in that situation. Its decisions are still correct. A rejected prefix has no valid completion, and a prefix accepted for completion has only valid completions.
+
+\section{Probability of needing another comparison}
+
+\begin{lemma}[Unresolved row]\label{boundary}
+For a fixed nonzero row $a$ on a product of independent uniform binary fields, let $U_a(r)$ be the event that $m_a\le b<M_a$ at round $r$ of the imagined full word. If there are $d$ fields and $R$ is the ratio of the largest to smallest nonzero absolute coefficient, then
+\[
+ \Pr(U_a(r))\le (2d+R)2^{-r}.
+\]
+The bound is uniform in the field lengths and threshold.
+\end{lemma}
+
+\begin{proof}
+Let $B=\max_j |a_j|2^{k_j}$ and choose $j_*$ attaining it. The interval of possible row values has width
+\[
+ M_a-m_a=\sum_{j:k_j>r}|a_j|(2^{k_j-r}-1)
+              \le d B\,2^{-r}=:\Delta_r .
+\]
+If the interval straddles the threshold, its actual value on the full word satisfies $|a\cdot W-b|\le\Delta_r$. This inclusion holds on both sides of the boundary. In particular it covers words that will ultimately pass.
+
+Condition on all coordinates except $W_{j_*}$, without conditioning on their prefixes being unresolved. The latter qualification matters because the proof uses the original product law. The displayed slab restricts $W_{j_*}$ to an interval of length at most $2\Delta_r/|a_{j_*}|$. Its conditional probability is at most
+\[
+ \frac{2\Delta_r/|a_{j_*}|+1}{2^{k_{j_*}}}
+ \le 2d\,2^{-r}+2^{-k_{j_*}}.
+\]
+If there is no unfinished coordinate with nonzero coefficient, the event is empty. Otherwise pick such a coordinate $j$. Maximality of $B$ gives
+\[
+ 2^{k_{j_*}}\ge \frac{|a_j|}{|a_{j_*}|}2^{k_j}
+                 \ge R^{-1} 2^{k_j}> R^{-1}2^r.
+\]
+Substitution proves the estimate. This last step accounts for the extra integer at the edge of a short interval. It also allows the maximizing field to have finished earlier than another field.
+\end{proof}
+
+\begin{corollary}\label{rounds}
+Conditional on reaching a given box's coordinate fields, the expected number of rounds of refinement is bounded by a constant depending only on the fixed structure.
+\end{corollary}
+\begin{proof}
+Ignore identically zero rows after the initial comparison. If another round is needed, every minimum passes, while at least one maximum fails. Thus some row is unresolved. The event is contained in the union of $U_a(r)$ over the fixed list of rows. Lemma~\ref{boundary} gives probability at most $\min(1,C_2 2^{-r})$. Summing this bound for $r\ge0$ proves the claim.
+\end{proof}
+
+A bound only on ultimately rejected words would suffice for a bound on wasted fair bits. It would leave open the number of comparisons on accepted words. The use of the two-sided slab in Lemma~\ref{boundary} is what controls that second cost.
+
+\section{Time and randomness together}
+
+\begin{proof}[Proof of Theorem~\ref{fair}]
+The residue refinement uses a fixed number of maps and divisions by constants, so all the preparation still costs $O(L)$ bit operations. Within a trial the header has bounded size. Reading the zero padding costs at most $q$ bit operations. The probability of needing to inspect its $(j+1)$st bit is at most $2^{-j}$, so its expected number of bits read is at most two.
+
+After reaching the coordinate fields, initializing the intervals costs $O(L)$. For each round one can recompute every endpoint and every row extremum from scratch in $O(L)$ bit operations. This bound includes reading the prefix, shifting by at most $O(L)$ positions, comparing with the threshold, and adding fixed multiples. By Corollary~\ref{rounds} the expected number of such evaluations is bounded. On a successful trial the final filling and reconstruction take $O(L)$ more operations. Each trial therefore has expected cost $O(L)$.
+
+For clarity, let $T$ be the trial cost and $T_{\rm all}$ the total cost after preparation. Reaching trial $j$ depends only on earlier trials. Thus
+\[
+ \E T_{\rm all}
+ =\sum_{j\ge1}(1-p)^{j-1}\E T
+ =\E T/p=O(L).
+\]
+Independence between the cost of a trial and its own outcome is unnecessary.
+
+Let $B_1$ be the bits used in one trial. When the trial succeeds all $q$ bits have been read, including those used to complete a certified box. When it fails there is no completion step. Its bits comprise the header, any inspected padding, and at most $d_0$ bits per refinement round. Consequently
+\[
+ \E[B_1\,\mathbf 1_{\rm failure}]=O(1).
+\]
+Summing independent restarts as before gives
+\[
+ \E B_{\rm all}=\frac{pq+\E[B_1\,\mathbf 1_{\rm failure}]}p
+             =q+O(1)=\log_2|F|+O(1).
+\]
+Finally, every early rejection removes only invalid words. Filling the remaining fields uniformly gives the same word probabilities as sampling all bits in advance. Lemma~\ref{pad} proves the output law. The independent-stream argument at the end of Chapter 12 proves Corollary~\ref{many}.
+\end{proof}
+
+\chapter{Worked arithmetic examples}
+
+\section{A thin section that has no integer point}
+
+For the five-point histogram at $(N,S,T)=(10,20,41)$ the real vector
+\[
+ (0,1/2,9,1/2,0)
+\]
+has the required moments. To understand the actual relation among the three moments, first allow signed counts. On support $0,1,2$ the last count would have to be $(T-S)/2$. Thus the integer obstruction for the signed equations on the larger support is $T\equiv S\pmod2$, necessary because $i^2-i$ is even and sufficient by solving on these three columns.
+
+For the present triple, $T-S=21$ is odd. The parity obstruction already excludes an integer solution. To see a genuine obstruction beyond parity, take instead $(N,S,T)=(10,1,3)$. A feasible real vector is $(29/3,0,0,1/3,0)$. The signed vector $(10,-1,1,0,0)$ is integral and has the same moments. Yet any nonnegative integer vector with first moment one consists of a single unit at one and the remaining observations at zero. Its second moment must be one. Consequently the required integer fiber is empty.
+
+These examples separate the real feasibility test, the unrestricted lattice test and the nonnegative integer test. A branch that fixes $x_3$ at zero in the second example has removed one source of fractional mass. Continuing to fix short coordinates eventually exposes the contradiction. The proof of Proposition~\ref{box} guarantees detection irrespective of tie breaking.
+
+\section{One equation with fixed positive coefficients}
+
+Divide the coefficients and total by their greatest common divisor after checking divisibility of the total. With the reduced list $a_1,\ldots,a_m$ the gcd is one. A negative total is impossible. For $m=1$ the reduced coefficient equals one. Assume $m\ge2$, put $D=a_m$ and $S=\sum_{i<m}a_i$.
+
+For $0\le b\le 2DS$ precompute the finite solution lists or completion counts. For $b>2DS$ propose independently
+\[
+ 0\le x_i\le\lfloor b/a_i\rfloor\quad (i<m)
+\]
+and accept if the remainder $b-\sum_{i<m}a_i x_i$ is a nonnegative multiple of $D$. Set $x_m$ to its quotient. Each legal multiplicity vector has one proposal.
+
+To bound acceptance, the gcd condition supplies residues $0\le r_i<D$ with $\sum_{i<m}a_i r_i\equiv b\pmod D$. This follows by multiplying a Bézout identity by $b$ and reducing the first $m-1$ coefficients modulo $D$. For every choice
+\[
+ x_i=r_i+D z_i,\qquad
+ 0\le z_i\le\left\lfloor\frac{b}{2DS}\right\rfloor
+\]
+the sum of the first $m-1$ contributions is at most $(D-1)S+b/2<b$. All these choices therefore work. The number of such proposals is at least $(b/(2DS))^{m-1}$, whereas the whole box has at most $(b+1)^{m-1}$ points. The fraction is bounded below by a positive constant depending only on the list.
+
+\section{One query with several residues}
+
+For $2x_1+3x_2+5x_3=17$ choose $x_1,x_2$ free. Their ranges have sizes nine and six. The possible remainders for the third coordinate are $0,5,10,15$. The corresponding sums $2x_1+3x_2$ are $17,12,7,2$. There are respectively three, three, one and one nonnegative representations. The raw acceptance probability is $8/54$. With binary fields of four and three bits the probability falls to $8/128$.
+
+The same eight points have entropy three bits. This small example illustrates the distinct costs of congruences, padding and actual randomness. The additive constant in Appendix A need not be small for such queries. For small totals an explicit table of multiplicities can be more convenient.
+
+\section{Checking the eight completions}
+
+The small example permits a direct comparison of three possible proposal laws. Grouping by $x_3$ gives the full list below.
+
+\tab{\begin{tabular}{@{}ccl@{}}
+\toprule
+$x_3$ & $17-5x_3$ & Permitted $(x_1,x_2)$\\\midrule
+0&17&$(7,1),(4,3),(1,5)$\\
+1&12&$(6,0),(3,2),(0,4)$\\
+2&7&$(2,1)$\\
+3&2&$(1,0)$\\
+\bottomrule\end{tabular}}{All solutions at total 17. The last two rows together account for a quarter of the correct probability mass.}
+
+Choosing one row uniformly and then choosing a pair in it gives probability $1/4$ to $(1,0,3)$ and $1/12$ to $(7,1,0)$. Choosing a row and a slot uniformly from four rows of four slots each, and restarting both choices on an empty slot, instead gives each solution one of sixteen proposals. In this case that scheme uses exactly half its proposals. The original construction with 128 words is less economical, but can be prepared directly from coordinate bounds. Building an explicit list of the pairs in the last column would defeat the purpose for large $b$.
+
+\chapter{Implementation and reproducibility}
+
+\section{Exact arithmetic conventions}
+
+Store each inverse map with one positive denominator. A vertex test evaluates all numerator entries, tests their signs, and checks any unused equations after multiplying the right-hand side by that denominator. To compare rational maxima with fixed denominators $D_1,D_2$, multiply the first numerator by $D_2$ and the second by $D_1$. This uses fixed multipliers. To test the short-coordinate threshold compare the numerator directly with its denominator times $K$.
+
+In a residue box, shift each interval to begin at zero before assigning fields. When decoding, undo the shift and residue substitution before applying the reconstruction. Signed remainder conventions differ between programming languages. The proofs use $a=D\lfloor a/D\rfloor+r$ with $0\le r<D$ even for negative $a$.
+
+\section{Program and data index}
+
+The accompanying directory \texttt{experiments} contains one folder per experiment. Each supplies \texttt{experiment.py} and the recorded \texttt{results.json}. Running the program with Python 3 in a copy of the directory regenerates the data file. These examples use the Python standard library.
+
+\tab{\begin{tabular}{@{}lp{.65\linewidth}@{}}
+\toprule
+Folder & Purpose\\\midrule
+\texttt{tables} & Fixed and adaptive trees, exact counts and attempt timings.\\
+\texttt{layers} & Two-layer reconstruction with caps and binary padding.\\
+\texttt{moments} & Rational vertices, fixed pivots and enumeration of histograms.\\
+\texttt{arrays} & Exhaustion of the eight cells and sampling of the parity parameter.\\
+\texttt{prefix} & Exhaustive comparison of prefix decisions with full-word tests.\\
+\texttt{coins} & Box rejection and a suffix-count rank decoder.\\
+\bottomrule\end{tabular}}{The programs exercise different parts of the construction. Only the mathematical algorithms assume a source of independent fair bits.}
+
+For the additional prefix check we enumerated all completions in six test boxes, using 64, 8192, 512, 32, 16 and one full words respectively. The corresponding numbers passing the complete linear tests were 36, 1216, 249, 4, 0 and one. All early decisions agreed with the complete tests. The same program compares both codings of the 511-point example in Chapter 4, including every candidate with an invalid header.
+
+The recorded table timings use Python 3.15.2 on an arm64 Mac. Timings are machine dependent. For the table experiment each configuration uses 100,000 proposals. The draw estimate is the cost of an attempt divided by the exact acceptance probability. For the two-layer experiment enumeration checks all the candidate tuples and an additional row-based enumeration checks the two smallest scales. The files include the dimensions and the trial counts so that probabilities can be recalculated independently of the reported times.
+
+\section{Testing a new application}
+
+Three tests catch different mistakes. First, enumerate very small fibers and compare the set of successful codes with the exact solution list, retaining multiplicities. Equality as sets alone will not detect duplicate codes. Second, include a right-hand side with no real solution and a different one with real solutions but no integral point. Third, permute output coordinates and verify that solution counts are unchanged. The actual proposal sizes can change with the tie-breaking rule.
+
+When testing the prefix procedure, enumerate full words for a small prepared list. For every certified prefix check all suffixes against the original validity test. At a passing prefix every suffix must work. At a rejected prefix none may work. This test also detects a mistaken implementation that stops drawing bits on acceptance and returns only one preferred completion.
+
+\chapter{Dependence on the fixed matrix}
+
+\section{Replacing the common denominator}
+
+Let $E$ have $m$ columns and rank $r$. Define $\Delta$ to be the largest absolute determinant of a square submatrix of any order, with the empty determinant included. Set $d_0=m-r$. The common denominator in Chapter 10 simplified the proof. A smaller threshold is available for the basic sampler by working separately at each node.
+
+After substituting fixed coordinates, retain independent rows and verify the remaining equations for consistency. Call the reduced matrix $G$. Let $S$ be the selected free coordinates and let $B$ consist of the complementary columns. The kernel argument in Chapter 14 gives nonsingularity without using total unimodularity. Put $q_B=|\det B|$. All complementary coordinates are recovered from
+\[
+ Bx_T=g-G_Sy.
+\]
+Their common denominator can be taken to be $q_B\le\Delta$. By replacing one column in Cramer's rule we obtain $|C_{ij}|\le\Delta/q_B$ on the recovered rows. On the selected rows the coefficients are identity entries, also bounded by $\Delta/q_B$.
+
+The active dimension $d$ is at most $d_0$. For $d>0$ choose $C_*=d\Delta/q_B$, so that $\delta=q_B/(2md\Delta)$. The threshold of Chapter 10 becomes $2md\Delta$. Using $K=2m\max(1,d_0)\Delta$ at all nodes is therefore sufficient. This avoids forming a least common multiple across unrelated bases.
+
+\section{One conservative bound}
+
+With this threshold, a positive-dimensional leaf has valid fraction at least
+\[
+ \left(\frac{\delta}{2q_B}\right)^d
+   =(4md\Delta)^{-d}.
+\]
+For $d_0>0$ this is at least $(4md_0\Delta)^{-d_0}$. Singleton leaves have valid fraction one. The compact layout in Proposition~\ref{compact} gives a whole-trial success bound
+\[
+ p\ge 2^{-d_0-1}(4md_0\Delta)^{-d_0}.
+\]
+This is a bound for the basic algorithm with the stated nodewise thresholds and compact layout. Appendix A uses a different layout. The tree can still have up to $K^{d_0}$ terminal nodes and the preparation cost can dominate a single draw.
+
+The bound indicates why a theorem with a constant depending on $E$ does not automatically give a useful performance guarantee as dimensions grow. Even with $\Delta=1$ the displayed expression deteriorates rapidly. For a fixed small system it may be preferable to compute a sharper ratio on its particular boxes or to exploit a special parametrization, as in the replicated design example.

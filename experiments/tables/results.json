@@ -1,0 +1,2070 @@
+{
+  "python": "3.15.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "rows": [
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "balanced",
+      "r": [
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 55,
+      "volume": 256,
+      "accept_exact": 0.21484375,
+      "accepted": 21373,
+      "attempts": 100000,
+      "accept_observed": 0.21373,
+      "prepare_seconds": 3.266667772550136e-06,
+      "draw_seconds": 0.1843643329993938,
+      "seconds_per_attempt": 1.843643329993938e-06,
+      "estimated_seconds_per_output": 8.58132168142633e-06,
+      "count_seconds": 5.141600558999926e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "balanced",
+      "r": [
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 55,
+      "volume": 256,
+      "accept_exact": 0.21484375,
+      "accepted": 21605,
+      "attempts": 100000,
+      "accept_observed": 0.21605,
+      "prepare_seconds": 2.612643390117834e-05,
+      "draw_seconds": 0.25013308400230017,
+      "seconds_per_attempt": 2.5013308400230018e-06,
+      "estimated_seconds_per_output": 1.1642558091743427e-05,
+      "count_seconds": 5.141600558999926e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "skew_first",
+      "r": [
+        7,
+        1,
+        1
+      ],
+      "c": [
+        7,
+        1,
+        1
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        8,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 64,
+      "accept_exact": 0.109375,
+      "accepted": 10931,
+      "attempts": 100000,
+      "accept_observed": 0.10931,
+      "prepare_seconds": 3.0542335783441863e-06,
+      "draw_seconds": 0.15839158399467124,
+      "seconds_per_attempt": 1.5839158399467124e-06,
+      "estimated_seconds_per_output": 1.448151625094137e-05,
+      "count_seconds": 4.70000013592653e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "skew_first",
+      "r": [
+        7,
+        1,
+        1
+      ],
+      "c": [
+        7,
+        1,
+        1
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43771,
+      "attempts": 100000,
+      "accept_observed": 0.43771,
+      "prepare_seconds": 2.655140027248611e-05,
+      "draw_seconds": 0.24971204200119246,
+      "seconds_per_attempt": 2.4971204200119247e-06,
+      "estimated_seconds_per_output": 5.707703817170113e-06,
+      "count_seconds": 4.70000013592653e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        7
+      ],
+      "c": [
+        1,
+        1,
+        7
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43535,
+      "attempts": 100000,
+      "accept_observed": 0.43535,
+      "prepare_seconds": 3.3263999891156953e-06,
+      "draw_seconds": 0.24445841599663254,
+      "seconds_per_attempt": 2.4445841599663254e-06,
+      "estimated_seconds_per_output": 5.587620937065886e-06,
+      "count_seconds": 2.8041002224199474e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        7
+      ],
+      "c": [
+        1,
+        1,
+        7
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43413,
+      "attempts": 100000,
+      "accept_observed": 0.43413,
+      "prepare_seconds": 2.453619963489473e-05,
+      "draw_seconds": 0.24916154200036544,
+      "seconds_per_attempt": 2.4916154200036546e-06,
+      "estimated_seconds_per_output": 5.695120960008353e-06,
+      "count_seconds": 2.8041002224199474e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "zero",
+      "r": [
+        0,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        0
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        4,
+        4
+      ],
+      "count": 4,
+      "volume": 16,
+      "accept_exact": 0.25,
+      "accepted": 25062,
+      "attempts": 100000,
+      "accept_observed": 0.25062,
+      "prepare_seconds": 4.006932673898215e-06,
+      "draw_seconds": 0.20627554199745646,
+      "seconds_per_attempt": 2.0627554199745645e-06,
+      "estimated_seconds_per_output": 8.251021679898258e-06,
+      "count_seconds": 3.241699596401304e-05
+    },
+    {
+      "n": 3,
+      "scale": 1,
+      "case": "zero",
+      "r": [
+        0,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        0
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "count": 4,
+      "volume": 4,
+      "accept_exact": 1.0,
+      "accepted": 100000,
+      "attempts": 100000,
+      "accept_observed": 1.0,
+      "prepare_seconds": 2.6143066740284364e-05,
+      "draw_seconds": 0.4080232080013957,
+      "seconds_per_attempt": 4.080232080013957e-06,
+      "estimated_seconds_per_output": 4.080232080013957e-06,
+      "count_seconds": 3.241699596401304e-05
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "balanced",
+      "r": [
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 1540,
+      "volume": 10000,
+      "accept_exact": 0.154,
+      "accepted": 15328,
+      "attempts": 100000,
+      "accept_observed": 0.15328,
+      "prepare_seconds": 3.08070084429346e-06,
+      "draw_seconds": 0.15218241600086913,
+      "seconds_per_attempt": 1.5218241600086911e-06,
+      "estimated_seconds_per_output": 9.881975064991501e-06,
+      "count_seconds": 0.0005891670007258654
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "balanced",
+      "r": [
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 1540,
+      "volume": 10000,
+      "accept_exact": 0.154,
+      "accepted": 15432,
+      "attempts": 100000,
+      "accept_observed": 0.15432,
+      "prepare_seconds": 2.603063330752775e-05,
+      "draw_seconds": 0.1539286670013098,
+      "seconds_per_attempt": 1.539286670013098e-06,
+      "estimated_seconds_per_output": 9.99536798709804e-06,
+      "count_seconds": 0.0005891670007258654
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "skew_first",
+      "r": [
+        25,
+        1,
+        1
+      ],
+      "c": [
+        25,
+        1,
+        1
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        26,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 208,
+      "accept_exact": 0.03365384615384615,
+      "accepted": 3436,
+      "attempts": 100000,
+      "accept_observed": 0.03436,
+      "prepare_seconds": 3.3957333168170104e-06,
+      "draw_seconds": 0.13634499999898253,
+      "seconds_per_attempt": 1.3634499999898253e-06,
+      "estimated_seconds_per_output": 4.0513942856840525e-05,
+      "count_seconds": 4.2833002225961536e-05
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "skew_first",
+      "r": [
+        25,
+        1,
+        1
+      ],
+      "c": [
+        25,
+        1,
+        1
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43577,
+      "attempts": 100000,
+      "accept_observed": 0.43577,
+      "prepare_seconds": 2.8684666661623246e-05,
+      "draw_seconds": 0.24947737500042422,
+      "seconds_per_attempt": 2.494773750004242e-06,
+      "estimated_seconds_per_output": 5.702340000009696e-06,
+      "count_seconds": 4.2833002225961536e-05
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        25
+      ],
+      "c": [
+        1,
+        1,
+        25
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43851,
+      "attempts": 100000,
+      "accept_observed": 0.43851,
+      "prepare_seconds": 3.1943663392060745e-06,
+      "draw_seconds": 0.24043362499651266,
+      "seconds_per_attempt": 2.404336249965127e-06,
+      "estimated_seconds_per_output": 5.495625714206004e-06,
+      "count_seconds": 2.4833003408275545e-05
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        25
+      ],
+      "c": [
+        1,
+        1,
+        25
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 7,
+      "volume": 16,
+      "accept_exact": 0.4375,
+      "accepted": 43804,
+      "attempts": 100000,
+      "accept_observed": 0.43804,
+      "prepare_seconds": 2.5089000700972974e-05,
+      "draw_seconds": 0.24243104100605706,
+      "seconds_per_attempt": 2.4243104100605706e-06,
+      "estimated_seconds_per_output": 5.541280937281304e-06,
+      "count_seconds": 2.4833003408275545e-05
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "zero",
+      "r": [
+        0,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        0
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        10,
+        10
+      ],
+      "count": 10,
+      "volume": 100,
+      "accept_exact": 0.1,
+      "accepted": 10062,
+      "attempts": 100000,
+      "accept_observed": 0.10062,
+      "prepare_seconds": 3.0595995970846466e-06,
+      "draw_seconds": 0.1511616670031799,
+      "seconds_per_attempt": 1.511616670031799e-06,
+      "estimated_seconds_per_output": 1.511616670031799e-05,
+      "count_seconds": 0.00020725000649690628
+    },
+    {
+      "n": 3,
+      "scale": 3,
+      "case": "zero",
+      "r": [
+        0,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        0
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        10
+      ],
+      "count": 10,
+      "volume": 10,
+      "accept_exact": 1.0,
+      "accepted": 100000,
+      "attempts": 100000,
+      "accept_observed": 1.0,
+      "prepare_seconds": 2.6457000543208173e-05,
+      "draw_seconds": 0.41113091599982,
+      "seconds_per_attempt": 4.1113091599982e-06,
+      "estimated_seconds_per_output": 4.1113091599982e-06,
+      "count_seconds": 0.00020725000649690628
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "balanced",
+      "r": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 2008,
+      "volume": 262144,
+      "accept_exact": 0.007659912109375,
+      "accepted": 820,
+      "attempts": 100000,
+      "accept_observed": 0.0082,
+      "prepare_seconds": 5.341732806603734e-06,
+      "draw_seconds": 0.21659450000151992,
+      "seconds_per_attempt": 2.1659450000151992e-06,
+      "estimated_seconds_per_output": 0.00028276368828883684,
+      "count_seconds": 0.00038616699748672545
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "balanced",
+      "r": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 2008,
+      "volume": 262144,
+      "accept_exact": 0.007659912109375,
+      "accepted": 818,
+      "attempts": 100000,
+      "accept_observed": 0.00818,
+      "prepare_seconds": 6.775136668390284e-05,
+      "draw_seconds": 0.21259366699814564,
+      "seconds_per_attempt": 2.1259366699814564e-06,
+      "estimated_seconds_per_output": 0.0002775406087727186,
+      "count_seconds": 0.00038616699748672545
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "skew_first",
+      "r": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "c": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        10,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 2560,
+      "accept_exact": 0.01328125,
+      "accepted": 1331,
+      "attempts": 100000,
+      "accept_observed": 0.01331,
+      "prepare_seconds": 5.473600079615911e-06,
+      "draw_seconds": 0.22897200000443263,
+      "seconds_per_attempt": 2.2897200000443265e-06,
+      "estimated_seconds_per_output": 0.00017240244706216105,
+      "count_seconds": 7.01669996487908e-05
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "skew_first",
+      "r": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "c": [
+        9,
+        1,
+        1,
+        1
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6535,
+      "attempts": 100000,
+      "accept_observed": 0.06535,
+      "prepare_seconds": 7.328046679807206e-05,
+      "draw_seconds": 0.24683237499993993,
+      "seconds_per_attempt": 2.468323749999399e-06,
+      "estimated_seconds_per_output": 3.7170051764696836e-05,
+      "count_seconds": 7.01669996487908e-05
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "c": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6628,
+      "attempts": 100000,
+      "accept_observed": 0.06628,
+      "prepare_seconds": 5.477666127262637e-06,
+      "draw_seconds": 0.24079862499638693,
+      "seconds_per_attempt": 2.4079862499638693e-06,
+      "estimated_seconds_per_output": 3.6261439999455914e-05,
+      "count_seconds": 4.929099668515846e-05
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "c": [
+        1,
+        1,
+        1,
+        9
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6674,
+      "attempts": 100000,
+      "accept_observed": 0.06674,
+      "prepare_seconds": 6.749303259615166e-05,
+      "draw_seconds": 0.23917400000209454,
+      "seconds_per_attempt": 2.3917400000209456e-06,
+      "estimated_seconds_per_output": 3.601679058855071e-05,
+      "count_seconds": 4.929099668515846e-05
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "zero",
+      "r": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 55,
+      "volume": 4096,
+      "accept_exact": 0.013427734375,
+      "accepted": 1359,
+      "attempts": 100000,
+      "accept_observed": 0.01359,
+      "prepare_seconds": 5.515199397147322e-06,
+      "draw_seconds": 0.22169229199789697,
+      "seconds_per_attempt": 2.21692291997897e-06,
+      "estimated_seconds_per_output": 0.000165100296004252,
+      "count_seconds": 8.916699880501255e-05
+    },
+    {
+      "n": 4,
+      "scale": 1,
+      "case": "zero",
+      "r": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "c": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4
+      ],
+      "count": 55,
+      "volume": 256,
+      "accept_exact": 0.21484375,
+      "accepted": 21381,
+      "attempts": 100000,
+      "accept_observed": 0.21381,
+      "prepare_seconds": 7.500696713880946e-05,
+      "draw_seconds": 0.3129562079993775,
+      "seconds_per_attempt": 3.1295620799937753e-06,
+      "estimated_seconds_per_output": 1.4566688954152845e-05,
+      "count_seconds": 8.916699880501255e-05
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "balanced",
+      "r": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 2309384,
+      "volume": 1000000000,
+      "accept_exact": 0.002309384,
+      "accepted": 226,
+      "attempts": 100000,
+      "accept_observed": 0.00226,
+      "prepare_seconds": 5.575133400270715e-06,
+      "draw_seconds": 0.19480024999938905,
+      "seconds_per_attempt": 1.9480024999938903e-06,
+      "estimated_seconds_per_output": 0.0008435160631553221,
+      "count_seconds": 0.030008833004103508
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "balanced",
+      "r": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 2309384,
+      "volume": 1000000000,
+      "accept_exact": 0.002309384,
+      "accepted": 213,
+      "attempts": 100000,
+      "accept_observed": 0.00213,
+      "prepare_seconds": 6.472499978068905e-05,
+      "draw_seconds": 0.1968517499990412,
+      "seconds_per_attempt": 1.968517499990412e-06,
+      "estimated_seconds_per_output": 0.0008523993844204394,
+      "count_seconds": 0.030008833004103508
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "skew_first",
+      "r": [
+        33,
+        1,
+        1,
+        1
+      ],
+      "c": [
+        33,
+        1,
+        1,
+        1
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        34,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 8704,
+      "accept_exact": 0.00390625,
+      "accepted": 385,
+      "attempts": 100000,
+      "accept_observed": 0.00385,
+      "prepare_seconds": 5.4029662957570205e-06,
+      "draw_seconds": 0.24522712500038324,
+      "seconds_per_attempt": 2.4522712500038323e-06,
+      "estimated_seconds_per_output": 0.0006277814400009811,
+      "count_seconds": 0.00010829200618900359
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "skew_first",
+      "r": [
+        33,
+        1,
+        1,
+        1
+      ],
+      "c": [
+        33,
+        1,
+        1,
+        1
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6651,
+      "attempts": 100000,
+      "accept_observed": 0.06651,
+      "prepare_seconds": 7.337233303890874e-05,
+      "draw_seconds": 0.254584916998283,
+      "seconds_per_attempt": 2.54584916998283e-06,
+      "estimated_seconds_per_output": 3.833749338327085e-05,
+      "count_seconds": 0.00010829200618900359
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        1,
+        33
+      ],
+      "c": [
+        1,
+        1,
+        1,
+        33
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6613,
+      "attempts": 100000,
+      "accept_observed": 0.06613,
+      "prepare_seconds": 5.511266742056856e-06,
+      "draw_seconds": 0.242642541998066,
+      "seconds_per_attempt": 2.42642541998066e-06,
+      "estimated_seconds_per_output": 3.653911220676759e-05,
+      "count_seconds": 5.3417003073263913e-05
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "skew_last",
+      "r": [
+        1,
+        1,
+        1,
+        33
+      ],
+      "c": [
+        1,
+        1,
+        1,
+        33
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "count": 34,
+      "volume": 512,
+      "accept_exact": 0.06640625,
+      "accepted": 6488,
+      "attempts": 100000,
+      "accept_observed": 0.06488,
+      "prepare_seconds": 6.693596660625189e-05,
+      "draw_seconds": 0.23716445799800567,
+      "seconds_per_attempt": 2.371644579980057e-06,
+      "estimated_seconds_per_output": 3.571417720440556e-05,
+      "count_seconds": 5.3417003073263913e-05
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "zero",
+      "r": [
+        0,
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9,
+        0
+      ],
+      "mode": "fixed",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 1540,
+      "volume": 1000000,
+      "accept_exact": 0.00154,
+      "accepted": 163,
+      "attempts": 100000,
+      "accept_observed": 0.00163,
+      "prepare_seconds": 5.195866348609949e-06,
+      "draw_seconds": 0.20613570899877232,
+      "seconds_per_attempt": 2.061357089987723e-06,
+      "estimated_seconds_per_output": 0.001338543564927093,
+      "count_seconds": 0.001996208004129585
+    },
+    {
+      "n": 4,
+      "scale": 3,
+      "case": "zero",
+      "r": [
+        0,
+        9,
+        9,
+        9
+      ],
+      "c": [
+        9,
+        9,
+        9,
+        0
+      ],
+      "mode": "greedy",
+      "free": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "width": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        10,
+        10,
+        10,
+        10
+      ],
+      "count": 1540,
+      "volume": 10000,
+      "accept_exact": 0.154,
+      "accepted": 15284,
+      "attempts": 100000,
+      "accept_observed": 0.15284,
+      "prepare_seconds": 9.054036660624357e-05,
+      "draw_seconds": 0.2861670839993167,
+      "seconds_per_attempt": 2.8616708399931667e-06,
+      "estimated_seconds_per_output": 1.858227818177381e-05,
+      "count_seconds": 0.001996208004129585
+    }
+  ]
+}
