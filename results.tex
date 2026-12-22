@@ -60,6 +60,20 @@ A Markov basis for $A$ supplies a finite list of integer moves connecting every 
 
 For a symmetric proposal and rejection at the boundary, the uniform law is stationary. The number of steps needed from a specified initial state is an additional question. Windisch \cite{Windisch} studies the limitations of a fixed move set under dilation. Our basic unit of work is the bit cost of obtaining a fresh independent output. There is no general conversion between a count of local transitions and this cost. Chapter 7 gives a simple example where counting transitions hides the cost of a global proposal.
 
+\section{Conditional Poisson sampling and factorial weights}
+
+Let $X_1,\ldots,X_m$ be independent Poisson counts with positive means $w_i$. Conditioning on a nonempty set $S$ of count vectors gives
+\[
+ \Pr(X=x\mid X\in S)
+ =\frac{1}{Z_S(w)}\prod_{i=1}^m\frac{w_i^{x_i}}{x_i!},
+ \qquad x\in S,
+\]
+where $Z_S(w)$ is the sum of the weights over $S$. For toric models, Mano and Takayama \cite{MT} use contiguity relations for hypergeometric functions to draw an exact sample on a fiber. Their sequential algorithm removes one observation at a time. For fixed model size and holonomic rank, the arithmetic operation count after initialization is linear in the total count $N$. The bit cost also depends on the sizes of the intermediate numbers.
+
+Sandhu \cite[Theorem~2.1]{Sandhu} allows $S$ to be defined by a fixed Presburger formula, even when $S$ is infinite. For positive rational means, the algorithm approximates the log probability of the conditioning event to additive error $\varepsilon$ and samples the conditional law to total variation error $\varepsilon$. Every output satisfies the constraint. The worst-case bit cost is polynomial in the combined binary length of the parameters, means and tolerance. The degree may depend on the formula.
+
+The distinction between the laws persists even at unit means. On the fiber $x_1+x_2=N$, the conditional Poisson law gives $X_1$ a binomial distribution with parameters $N$ and $1/2$. Our sampler gives each integer from $0$ to $N$ probability $1/(N+1)$. On binary vectors with unit means the two laws coincide. For any finite nonempty set defined by a fixed Presburger formula, Theorems~\ref{pres} and~\ref{fair} give exact uniform sampling in expected time linear in the binary parameter length, using at most $\log_2|S|+O(1)$ fair bits in expectation.
+
 \section{Fixed dimension and fixed coefficients}
 
 Lenstra \cite{Lenstra} proved that integer programming with a fixed number of variables is polynomial-time solvable. The coefficient matrix and the number of constraints may change in that theorem. Here even the list of left-hand sides remains fixed. This allows all the possible rational reconstruction maps to be computed in advance. Their denominators, ranks and the sizes of the multipliers become constants.
